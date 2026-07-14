@@ -1,0 +1,1371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="自动驾驶单 Case 证据审查与复核任务交接工作台产品方案">
+  <title>AutoInsight AI｜完整产品方案</title>
+  <style>:root {
+  --navy: #102a43;
+  --navy-2: #173f5f;
+  --teal: #0f766e;
+  --teal-soft: #e4f4f1;
+  --blue: #2463a8;
+  --blue-soft: #eaf2fb;
+  --amber: #9a6514;
+  --amber-soft: #fff5dc;
+  --violet: #66588c;
+  --violet-soft: #f0edf7;
+  --red: #a94442;
+  --red-soft: #fff0ee;
+  --green: #126b55;
+  --green-soft: #e6f4ee;
+  --ink: #172b3a;
+  --muted: #5d6d79;
+  --line: #d9e2e8;
+  --paper: #ffffff;
+  --canvas: #edf2f5;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 14px; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.68;
+}
+
+main.report {
+  width: 210mm;
+  margin: 18px auto;
+  padding: 15mm 15mm 18mm;
+  background: var(--paper);
+  box-shadow: 0 14px 44px rgba(16, 42, 67, .13);
+}
+
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.3; }
+h1 { margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: 2px solid var(--teal); font-size: 25px; break-before: page; }
+h2 { margin: 7mm 0 3mm; font-size: 19px; }
+h3 { margin: 5mm 0 2mm; font-size: 15.5px; }
+h4 { margin: 4mm 0 1.5mm; font-size: 13.5px; }
+p { margin: 0 0 3.2mm; }
+ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; }
+li { margin: 1mm 0; }
+strong { color: #102a43; }
+a { color: #135f9b; text-decoration: none; }
+code { padding: 0 .25em; color: #173f5f; background: #f0f4f7; border-radius: 3px; font-family: "Noto Sans Mono", monospace; }
+pre { padding: 4mm; overflow: hidden; color: #e6eef5; background: #132f46; border-radius: 7px; font-size: 10.5px; line-height: 1.55; }
+pre code { padding: 0; color: inherit; background: transparent; border-radius: 0; }
+blockquote { margin: 4mm 0; padding: 3.5mm 5mm; color: var(--navy); background: #f3f8fa; border-left: 4px solid var(--teal); }
+
+table { width: 100%; margin: 3mm 0 5mm; border-collapse: collapse; font-size: 10.7px; line-height: 1.48; break-inside: avoid; }
+th, td { padding: 2.3mm 2.4mm; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--navy); background: #eef4f7; font-weight: 700; }
+tr:nth-child(even) td { background: #fbfcfd; }
+
+.cover {
+  min-height: 253mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  break-after: page;
+  background:
+    radial-gradient(circle at 100% 0, rgba(15,118,110,.17), transparent 34%),
+    linear-gradient(150deg, #f8fcfd 0%, #fff 61%);
+}
+.cover .eyebrow { margin-top: 8mm; color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cover h1 { max-width: 155mm; margin: 5mm 0; padding: 0; border: 0; font-size: 35px; line-height: 1.22; break-before: auto; }
+.cover .subtitle { max-width: 148mm; color: #425d6e; font-size: 18px; line-height: 1.55; }
+.cover .meta { color: var(--muted); font-size: 11.5px; }
+.cover-mark { width: 23mm; height: 4px; margin: 6mm 0; background: linear-gradient(90deg, var(--teal), #70c7bc); border-radius: 999px; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 2mm; margin: 4mm 0; }
+.badge, .status-chip { display: inline-flex; align-items: center; gap: 1.2mm; padding: 1.1mm 2.4mm; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
+.badge { color: var(--navy); background: #e7f3f2; border: 1px solid #bcded9; }
+.status-chip.verified { color: var(--green); background: var(--green-soft); }
+.status-chip.source { color: var(--blue); background: var(--blue-soft); }
+.status-chip.hypothesis { color: var(--amber); background: var(--amber-soft); }
+.status-chip.planned { color: var(--violet); background: var(--violet-soft); }
+.status-chip.boundary { color: var(--red); background: var(--red-soft); border: 1px solid #e7b8b3; }
+
+.hero-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 8mm 0 3mm; }
+.hero-proof .proof { min-height: 28mm; padding: 3.5mm; border-top: 3px solid var(--teal); background: #f3f8f8; border-radius: 4px; }
+.proof b { display: block; color: var(--navy); font-size: 14px; }
+.proof span { display: block; margin-top: 1.2mm; color: var(--muted); font-size: 9.5px; line-height: 1.45; }
+
+figure.diagram { margin: 5mm 0 7mm; padding: 4mm; border: 1px solid var(--line); border-radius: 8px; background: #fcfefe; break-inside: avoid; }
+figure.diagram figcaption { margin-bottom: 3mm; color: var(--navy); font-weight: 700; }
+.figure-note { display: block; margin-top: .7mm; color: var(--muted); font-size: 9.5px; font-weight: 400; }
+.source-note { margin-top: 2.5mm; color: var(--muted); font-size: 8.8px; line-height: 1.5; }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm; margin: 3mm 0 5mm; }
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
+.card-grid.five { grid-template-columns: repeat(5, 1fr); }
+.card { min-height: 27mm; padding: 3.5mm; border: 1px solid var(--line); border-radius: 7px; background: white; break-inside: avoid; }
+.card h3, .card h4 { margin-top: 0; }
+.card .number { display: block; margin-bottom: 1mm; color: var(--teal); font-size: 21px; font-weight: 800; }
+.card p:last-child { margin-bottom: 0; }
+.card small { color: var(--muted); }
+
+.loop-map { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1.2mm; align-items: stretch; }
+.loop-node { position: relative; padding: 3mm 1.5mm; color: var(--navy); background: #edf3f6; border-radius: 5px; text-align: center; font-size: 9px; font-weight: 700; }
+.loop-node::after { content: "›"; position: absolute; right: -1.2mm; top: 50%; z-index: 2; transform: translate(50%,-53%); color: #7b919e; font-size: 16px; }
+.loop-node:last-child::after { content: ""; }
+.loop-node.active { color: white; background: var(--teal); box-shadow: inset 0 0 0 2px rgba(255,255,255,.23); }
+.loop-return { margin-top: 2.2mm; padding: 2mm; color: var(--teal); border: 1px dashed #82beb6; border-radius: 5px; text-align: center; font-size: 9.5px; font-weight: 700; }
+
+.compare { display: grid; grid-template-columns: 1fr 16mm 1fr; gap: 2mm; align-items: stretch; }
+.compare .panel { padding: 3.5mm; border-radius: 7px; background: #f6f8fa; }
+.compare .panel.target { background: var(--teal-soft); border: 1px solid #b4dcd6; }
+.compare .bridge { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 25px; font-weight: 800; }
+.step-list { display: grid; gap: 1.5mm; margin-top: 2mm; }
+.step { display: flex; gap: 2mm; align-items: flex-start; padding: 1.8mm 2.2mm; background: rgba(255,255,255,.72); border-radius: 4px; font-size: 9.4px; }
+.step i { min-width: 5mm; height: 5mm; display: inline-flex; align-items: center; justify-content: center; color: white; background: var(--navy-2); border-radius: 50%; font-style: normal; font-size: 8px; font-weight: 700; }
+
+.semantic-stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.semantic-item { padding: 2.8mm; min-height: 24mm; background: #f1f5f7; border-left: 3px solid #9cb0bd; border-radius: 4px; font-size: 9.3px; }
+.semantic-item.system { border-left-color: var(--teal); background: var(--teal-soft); }
+.semantic-item.evidence { border-left-color: var(--violet); background: var(--violet-soft); }
+.semantic-item b { display: block; margin-bottom: 1mm; }
+
+.flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.4mm; align-items: stretch; }
+.flow .node { position: relative; min-height: 26mm; padding: 3mm 2mm; background: #f0f4f6; border-radius: 5px; text-align: center; font-size: 9px; }
+.flow .node strong { display: block; margin-bottom: 1mm; }
+.flow .node::after { content: "→"; position: absolute; right: -2.4mm; top: 50%; z-index: 2; transform: translateY(-50%); color: var(--teal); font-weight: 800; }
+.flow .node:last-child::after { content: ""; }
+.flow .node.ai { background: var(--blue-soft); }
+.flow .node.human { color: var(--navy); background: var(--amber-soft); border: 1px solid #e7cb8e; }
+.flow .node.output { background: var(--green-soft); }
+
+.architecture { display: grid; gap: 2mm; }
+.arch-layer { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; align-items: stretch; }
+.arch-label { display: flex; align-items: center; padding: 3mm; color: white; background: var(--navy); border-radius: 5px; font-size: 10px; font-weight: 700; }
+.arch-cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.arch-cell { padding: 3mm; background: #eef4f6; border: 1px solid var(--line); border-radius: 5px; font-size: 9.2px; }
+.arch-layer.ai .arch-label { background: var(--blue); }
+.arch-layer.ai .arch-cell { background: var(--blue-soft); }
+.arch-layer.human .arch-label { background: var(--amber); }
+.arch-layer.human .arch-cell { background: var(--amber-soft); }
+
+.responsibility { display: grid; grid-template-columns: 1.2fr .9fr 1.2fr; gap: 3mm; }
+.responsibility .column { padding: 3.5mm; border-radius: 7px; background: #f2f6f8; }
+.responsibility .column.ai { background: var(--blue-soft); border: 1px solid #bed5ef; }
+.responsibility .column.human { background: var(--amber-soft); border: 1px solid #e6ca8c; }
+.responsibility ul { padding-left: 4.5mm; font-size: 9.4px; }
+
+.lineage { display: flex; align-items: stretch; gap: 1.5mm; }
+.lineage .artifact { flex: 1; position: relative; padding: 3mm 2mm; background: #f0f4f6; border-radius: 5px; text-align: center; font-size: 8.8px; }
+.lineage .artifact::after { content: "›"; position: absolute; right: -2mm; top: 50%; transform: translateY(-50%); color: var(--teal); font-size: 17px; }
+.lineage .artifact:last-child::after { content: ""; }
+.lineage .artifact b { display: block; margin-bottom: 1mm; }
+
+.metric-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm; }
+.metric { min-height: 26mm; display: flex; flex-direction: column; justify-content: center; padding: 2.5mm; background: #f0f5f6; border-radius: 5px; text-align: center; }
+.metric b { color: var(--teal); font-size: 19px; line-height: 1.15; }
+.metric span { margin-top: 1.2mm; color: var(--muted); font-size: 8.6px; }
+.metric.alert { background: var(--red-soft); }
+.metric.alert b { color: var(--red); }
+
+.gate-ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.gate { min-height: 43mm; padding: 3.5mm; border-top: 4px solid #9aaab4; background: #f5f7f8; border-radius: 5px; }
+.gate.ready { border-top-color: var(--teal); background: var(--teal-soft); }
+.gate.future { border-top-color: var(--violet); background: var(--violet-soft); }
+.gate b { display: block; margin-bottom: 1mm; font-size: 14px; }
+.gate small { color: var(--muted); font-size: 8.8px; }
+
+.decision-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+.decision-flow .box { padding: 3mm; background: #f2f6f8; border-radius: 5px; font-size: 9.1px; text-align: center; }
+.decision-flow .box.required { background: var(--amber-soft); border: 1px solid #e7cb8e; }
+.decision-flow .box.output { background: var(--green-soft); }
+
+.callout { margin: 4mm 0; padding: 3.5mm 4mm; border-left: 4px solid var(--teal); background: #f2f8f8; border-radius: 0 6px 6px 0; break-inside: avoid; }
+.callout.hypothesis { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.boundary { border-left-color: var(--red); background: var(--red-soft); }
+.callout strong:first-child { display: block; margin-bottom: 1mm; }
+
+.screenshot-frame { padding: 2.5mm; background: #122d43; border-radius: 7px; break-inside: avoid; }
+.screenshot-frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.screenshot-caption { margin-top: 2mm; color: #d8e5ed; font-size: 8.8px; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.phase { min-height: 47mm; padding: 3.5mm; background: #f2f6f8; border-top: 4px solid var(--navy-2); border-radius: 5px; }
+.phase.current { border-top-color: var(--teal); background: var(--teal-soft); }
+.phase h4 { margin: 0 0 2mm; }
+.phase small { color: var(--muted); }
+
+.script-block { margin: 4mm 0 6mm; padding: 4mm; border: 1px solid var(--line); border-radius: 8px; break-inside: avoid; }
+.script-head { display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; margin: -4mm -4mm 3mm; padding: 3mm 4mm; color: white; background: var(--navy); border-radius: 8px 8px 0 0; }
+.script-time { font-weight: 800; }
+.script-grid { display: grid; grid-template-columns: 1.1fr .8fr .9fr; gap: 3mm; }
+.script-grid h4 { margin-top: 0; }
+.script-grid p, .script-grid li { font-size: 9.6px; }
+.say { padding: 3mm; color: var(--navy); background: #f1f7f8; border-left: 3px solid var(--teal); }
+
+.checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm 4mm; }
+.check { padding: 2mm 2.5mm; background: #f4f7f8; border-radius: 4px; font-size: 9.5px; }
+.check::before { content: "□"; margin-right: 1.5mm; color: var(--teal); font-weight: 800; }
+
+.small { font-size: 9.5px; color: var(--muted); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.page-break { break-before: page; }
+.no-break { break-inside: avoid; }
+
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm;
+  @top-left { content: "AUTOINSIGHT AI  ·  PUBLIC RELEASE"; color: #617482; font-size: 7.5pt; letter-spacing: .12em; }
+  @top-right { content: "2026 · PRODUCT CASE"; color: #617482; font-size: 7.5pt; }
+  @bottom-left { content: "公开产品原型 · 不含私有数据与凭据"; color: #71828d; font-size: 7.3pt; }
+  @bottom-right { content: counter(page) " / " counter(pages); color: #526673; font-size: 7.5pt; }
+}
+
+@media print {
+  html { font-size: 10pt; }
+  body { background: white; }
+  main.report { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .cover { min-height: 250mm; }
+  a { color: inherit; }
+  h1:first-of-type { break-before: auto; }
+}
+
+@media screen and (max-width: 900px) {
+  main.report { width: calc(100% - 24px); padding: 24px; }
+  .hero-proof, .card-grid.five, .loop-map, .metric-board { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: 1fr; }
+  .flow .node::after { display: none; }
+}
+</style>
+</head>
+<body>
+  <main class="report"><section class="cover">
+  <div>
+    <div class="eyebrow">AUTONOMOUS DRIVING · DATA CLOSED LOOP · PRODUCT CASE</div>
+    <div class="cover-mark"></div>
+    <h1>AutoInsight AI<br>自动驾驶单 Case 证据审查与复核任务交接工作台</h1>
+    <p class="subtitle">从离线评测告警，到可重算、可质疑、可交接的工程任务</p>
+    <div class="badge-row">
+      <span class="badge">脱敏合成 Case</span>
+      <span class="badge">确定性 Mock LLM</span>
+      <span class="badge">Cloudflare Pages</span>
+      <span class="badge">Human Gate</span>
+    </div>
+  </div>
+  <div>
+    <div class="hero-proof">
+      <div class="proof"><b>2 Cases</b><span>公开体验只加载脱敏合成数据</span></div>
+      <div class="proof"><b>63 / 63</b><span>自动化测试通过，覆盖证据、Mock 契约与异常路径</span></div>
+      <div class="proof"><b>2 个 PC 视口</b><span>1440×900 主验收；1920×1080 补测</span></div>
+      <div class="proof"><b>L2 封顶</b><span>无独立实验 artifact 时主动拒绝根因确认</span></div>
+    </div>
+    <p class="meta">公开产品方案 1.2｜公开原型 v0.7｜2026-07-14<br>覆盖：工具链调研、产品决策、交互原型与验证</p>
+  </div>
+</section>
+
+<h1 id="0">0. 阅读说明与结论口径</h1>
+<p>这份材料不是把功能列表包装成产品，而是回答六个连续问题：自动驾驶数据闭环中哪里存在协作断点；为什么选择单 Case 评测复核；核心用户如何完成工作；AI 为什么必要且只能拥有有限权限；真实数据证明了什么；下一步如何用用户研究决定继续、收缩或停止。</p>
+<figure class="diagram">
+  <figcaption>图 0-1｜本方案的事实状态图<span class="figure-note">同一个数字或能力只允许落在一个状态中，避免把计划写成成果。</span></figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="status-chip verified">项目实证</span><h3>已经跑通</h3><p>脱敏公开构建、确定性 Mock、证据约束、人工门禁、任务包与 Cloudflare 部署。</p></div>
+    <div class="card"><span class="status-chip hypothesis">产品假设</span><h3>仍需验证</h3><p>任务频率、人工基线、TTFA 改善、LLM 相对规则的增量价值。</p></div>
+    <div class="card"><span class="status-chip planned">未验证 / 待接入</span><h3>不能提前承诺</h3><p>真实用户收益、企业只读适配、RBAC/DLP、L3 verifier、外部任务写入。</p></div>
+  </div>
+  <p class="source-note">状态基于本仓库公开实现、测试报告和下一阶段研究计划。业务假设没有被表述为企业内部事实。</p>
+</figure>
+
+<p><strong>公开口径：</strong>当前可以称为“技术闭环可复现的公开产品原型”，不能称为“企业已上线产品”“AI 自动根因诊断平台”或“已产生效率收益”。</p>
+<h2 id="_1">文档导航</h2>
+<table>
+<thead>
+<tr>
+<th>阅读目的</th>
+<th>建议章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 分钟理解产品</td>
+<td>1、4、6、14、21</td>
+</tr>
+<tr>
+<td>考察工具链理解</td>
+<td>2、3、7、11</td>
+</tr>
+<tr>
+<td>考察 AI 产品能力</td>
+<td>10、12、13、18</td>
+</tr>
+<tr>
+<td>考察产品落地能力</td>
+<td>15、16、17、19、20</td>
+</tr>
+<tr>
+<td>技术追问与事实核验</td>
+<td>附录 A–C</td>
+</tr>
+</tbody>
+</table>
+<h1 id="1-executive-summary">1. Executive Summary</h1>
+<p>自动驾驶数据闭环的关键不只是拥有采集、标注、训练和评测工具，还要保证一个评测 Case 在跨系统流转时，场景、Ground Truth（GT）、prediction、模型谱系、评测协议和人工责任能够被同一条证据链串联。</p>
+<p>AutoInsight AI 聚焦<strong>离线评测告警之后的单 Case 审查</strong>。系统先确定性校验证据并重算指标，再让受约束的 LLM 对既有复核候选和任务进行排序，最后由感知算法工程师显式采纳或驳回，生成包含 owner、证据和验收条件的本地任务包。</p>
+<figure class="diagram">
+  <figcaption>图 1-1｜一页产品摘要<span class="figure-note">范围收敛到一个用户、一项任务和一条可验证闭环。</span></figcaption>
+  <div class="card-grid five">
+    <div class="card"><span class="status-chip hypothesis">待核实</span><h4>业务问题</h4><p>告警所需证据分散，结论可能越级，问题单可能不可执行。</p></div>
+    <div class="card"><span class="status-chip source">产品定义</span><h4>核心用户</h4><p>承担离线评测 Case 复核与问题分发的感知算法工程师。</p></div>
+    <div class="card"><span class="status-chip verified">已跑通</span><h4>解决方案</h4><p>证据核验 → 重算 → 闭集 AI → Human Gate → 任务包。</p></div>
+    <div class="card"><span class="status-chip verified">公开验证</span><h4>技术证据</h4><p>2 个脱敏 Case、确定性 Mock、63 项测试与两档 PC 视口。</p></div>
+    <div class="card"><span class="status-chip boundary">明确边界</span><h4>不做什么</h4><p>不自动确认根因，不代表整体模型性能，不自动写企业系统。</p></div>
+  </div>
+</figure>
+
+<p>当前公开原型已经证明：脱敏 Case、证据门禁、确定性 Mock、人工决策和任务交接可以形成一条可运行链路。历史开放数据影子流程仍保留为可选专项验证，但不进入线上构建。项目尚未证明该问题在企业中的真实频次、效率收益，以及真实 LLM 相对 Rules-only 的增量价值。</p>
+<p><strong>下一阶段的关键决策不是“再加什么功能”，而是先回答两个问题：</strong></p>
+<ol>
+<li>单 Case 证据对齐是否是企业中的高频、高成本任务？</li>
+<li>LLM 是否比规则更快，同时不增加关键证据和任务遗漏？</li>
+</ol>
+<h1 id="2">2. 从问题到验证的完整推导</h1>
+<figure class="diagram">
+  <figcaption>图 2-1｜产品目标到验证证据的映射<span class="figure-note">调研、产品决策、原型和验证使用同一套产品口径。</span></figcaption>
+  <div class="flow">
+    <div class="node"><strong>任务 1</strong>调研数据闭环环节与平台</div>
+    <div class="node"><strong>全景地图</strong>9 个环节、角色、输入输出与典型工具</div>
+    <div class="node"><strong>任务 2a</strong>选择 AI 结合点</div>
+    <div class="node ai"><strong>产品方案</strong>用户、问题、AI 边界、指标和风险</div>
+    <div class="node"><strong>任务 2b</strong>完整方案与原型</div>
+    <div class="node human"><strong>公开验证</strong>Mock、Human Gate、脱敏构建、PC 测试</div>
+    <div class="node output"><strong>本交付包</strong>方案 PDF、使用脚本、HTML Slides</div>
+  </div>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>产品维度</th>
+<th>本项目交付</th>
+<th>可核验入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自动驾驶数据闭环理解</td>
+<td>采集、治理、挖掘、标注、数据集、训练、评测、仿真、发布回流</td>
+<td>工具链调研文档</td>
+</tr>
+<tr>
+<td>用户与业务问题</td>
+<td>唯一核心用户、JTBD、As-Is 假设、To-Be、范围与指标</td>
+<td>本方案第 4–8 章</td>
+</tr>
+<tr>
+<td>AI 结合必要性</td>
+<td>规则/LLM/人工三方权限；Rules vs LLM 研究门</td>
+<td>第 13、18 章</td>
+</tr>
+<tr>
+<td>产品原型</td>
+<td>脱敏 Case 队列、证据门禁、分析、Human Gate、任务包</td>
+<td>Web Demo 与第 17 章</td>
+</tr>
+<tr>
+<td>工程落地</td>
+<td>数据契约、hash、lineage、异常拒绝、PC 发布门禁</td>
+<td>第 14、16、17、19 章与测试报告</td>
+</tr>
+<tr>
+<td>产品判断</td>
+<td>区分技术事实和业务假设；设定退出条件</td>
+<td>第 18–21 章</td>
+</tr>
+</tbody>
+</table>
+<h1 id="3">3. 自动驾驶数据闭环与工具链全景</h1>
+<p>自动驾驶研发数据闭环是一条跨团队生产链路：把道路或仿真中的问题持续转化为可检索数据、可训练版本、可重现测试和可审计发布决策。平台名称只是能力示例，真实车企通常由自研系统、开源组件与商业工具组合。</p>
+<figure class="diagram">
+  <figcaption>图 3-1｜数据闭环九环节与本产品切入点<span class="figure-note">高亮区域是“评测告警后的证据复核”，不是重建整条平台。</span></figcaption>
+  <div class="loop-map">
+    <div class="loop-node">采集与<br>边缘触发</div>
+    <div class="loop-node">上传清洗<br>与治理</div>
+    <div class="loop-node">场景挖掘<br>与检索</div>
+    <div class="loop-node">标注与<br>质量检查</div>
+    <div class="loop-node">数据集<br>版本治理</div>
+    <div class="loop-node">训练与<br>实验管理</div>
+    <div class="loop-node active">离线评测<br>单 Case 复核</div>
+    <div class="loop-node">仿真与<br>回归验证</div>
+    <div class="loop-node">发布监控<br>与回流</div>
+  </div>
+  <div class="loop-return">Case ID · 数据版本 · 模型版本 · 评测协议 · 工程任务 · 回归结果，形成可追溯反馈环</div>
+  <p class="source-note">典型能力示例：ROS 2 / rosbag2、对象存储与元数据目录、FiftyOne、CVAT、DVC/lakeFS、Kubeflow、MLflow、ASAM OpenSCENARIO、CARLA、企业任务平台。</p>
+</figure>
+
+<h2 id="_2">环节、角色与自动化重点</h2>
+<table>
+<thead>
+<tr>
+<th>环节</th>
+<th>关键输入 → 输出</th>
+<th>主用户</th>
+<th>典型自动化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>采集与边缘触发</td>
+<td>传感器/CAN/模型信号 → 事件包</td>
+<td>车端、数据工程</td>
+<td>触发策略、多模态同步、脱敏、带宽控制</td>
+</tr>
+<tr>
+<td>数据治理</td>
+<td>事件包 → 可追溯对象与元数据</td>
+<td>数据平台、合规</td>
+<td>校验、血缘、权限、生命周期</td>
+</tr>
+<tr>
+<td>场景挖掘</td>
+<td>全量数据 → 候选 Case</td>
+<td>算法、数据科学</td>
+<td>条件检索、聚类、去重、主动学习</td>
+</tr>
+<tr>
+<td>标注与质检</td>
+<td>候选切片 → 合格 GT</td>
+<td>标注、算法、QA</td>
+<td>预标注、一致性、抽检、争议流</td>
+</tr>
+<tr>
+<td>数据集治理</td>
+<td>标签 → 版本化数据集</td>
+<td>算法、MLOps</td>
+<td>版本、谱系、污染检查</td>
+</tr>
+<tr>
+<td>训练与实验</td>
+<td>数据+代码+参数 → 模型候选</td>
+<td>算法、MLOps</td>
+<td>编排、缓存、资源调度、实验追踪</td>
+</tr>
+<tr>
+<td>评测与模型管理</td>
+<td>模型+数据 → 指标与准入结论</td>
+<td>算法、评测、发布</td>
+<td>分场景指标、基线对比、门禁</td>
+</tr>
+<tr>
+<td>仿真与回归</td>
+<td>问题 → 参数化场景与结果</td>
+<td>测试、仿真</td>
+<td>场景泛化、自动回归、覆盖率</td>
+</tr>
+<tr>
+<td>发布与回流</td>
+<td>版本 → 车端指标与新问题</td>
+<td>发布、运营、算法</td>
+<td>灰度、回滚、漂移监控、自动工单</td>
+</tr>
+</tbody>
+</table>
+<p>产品经理在这条链路中的职责不是罗列工具，而是定义<strong>跨平台数据契约、责任边界、自动化指标和失败恢复</strong>。</p>
+<h1 id="4">4. 产品切入点：告警尚未成为可行动任务</h1>
+<p>现有重平台分别擅长存储、标注、训练和评测，但一个告警从“数值越线”进入“工程师可以处理的任务”之前，仍要回答：是不是同一个 sample、同一份 GT、同一个 prediction artifact、同一个模型来源和同一版协议；当前结论是否超过证据；下一步 owner 和验收条件是否完整。</p>
+<div class="callout"><strong>为什么现在可以验证这个切口</strong>公开多传感器数据、官方 prediction artifact 和确定性评测使证据链可以真实重建；结构化输出与本地校验又能把 LLM 限制在闭集排序。当前具备的是技术验证条件，不等于企业业务价值已经成立。</div>
+
+<figure class="diagram">
+  <figcaption>图 4-1｜五个证据岛汇入同一 Case<span class="figure-note">这些断点的真实频次与成本仍需企业内部访谈核实。</span></figcaption>
+  <div class="card-grid five">
+    <div class="card"><h4>Scene / Sample</h4><p>时间、地点、传感器与原始 token。</p></div>
+    <div class="card"><h4>GT / 标注</h4><p>类别、位置、visibility、质量状态。</p></div>
+    <div class="card"><h4>Prediction</h4><p>artifact、模型 lineage、score、坐标系。</p></div>
+    <div class="card"><h4>Protocol</h4><p>过滤、阈值、matcher、alert rule。</p></div>
+    <div class="card"><h4>Task</h4><p>人工判断、owner、证据、验收条件。</p></div>
+  </div>
+  <div class="callout hypothesis"><strong>待验证业务假设</strong>工程师需要跨多个系统查找并手工组织上述上下文；其频次、耗时和错误率尚无企业内部基线。</div>
+</figure>
+
+<h2 id="_3">四类风险</h2>
+<ol>
+<li><strong>证据错配风险：</strong>Case、GT、prediction、模型版本与协议不能一一对应。</li>
+<li><strong>结论越界风险：</strong>复杂场景、评测现象与工程根因被混写。</li>
+<li><strong>交接不完整风险：</strong>问题单缺少 owner、证据引用或可验证的完成标准。</li>
+<li><strong>上下文整理成本：</strong>工程师重复搬运 token、指标、截图和结论。</li>
+</ol>
+<p>因此，产品输入与输出被严格限定：</p>
+<blockquote>
+<p><strong>输入：</strong>已经被评测规则、场景挖掘或工程师触发的单个 Case。</p>
+<p><strong>输出：</strong>可交给数据、标注、评测、模型平台或回归团队继续处理的本地复核任务包。</p>
+</blockquote>
+<h1 id="5-jtbd">5. 核心用户、JTBD 与跨职能协作</h1>
+<h2 id="_4">唯一核心用户</h2>
+<p><strong>感知算法工程师，具体承担离线评测 Case 复核与问题分发。</strong></p>
+<blockquote>
+<p>当一个模型告警或场景候选进入我的复核队列时，我希望系统先核对数据、模型结果和评测协议，再按当前证据等级组织复核重点和下一步任务，以便我更快作出可审计的采纳、驳回或补证决定，而不会把单次指标或复杂场景直接写成根因。</p>
+</blockquote>
+<h2 id="_5">用户类型特征</h2>
+<table>
+<thead>
+<tr>
+<th>特征</th>
+<th>具体表现</th>
+<th>对产品设计的要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高专业度</td>
+<td>熟悉 score、matcher、precision/recall、FN/FP 与模型版本</td>
+<td>展示原始字段、协议和计算口径，不用泛化 AI 话术替代证据</td>
+</tr>
+<tr>
+<td>证据导向</td>
+<td>需要下钻逐目标结果，对错误 lineage 与不可复算数值容忍度极低</td>
+<td>保留 token、artifact、hash、evidence refs 和明确缺失状态</td>
+</tr>
+<tr>
+<td>决策责任明确</td>
+<td>有权采纳或驳回评测现象，但不能仅凭单帧点击确认根因</td>
+<td>Human Gate 无默认值；理由、任务与下一门禁必须可审计</td>
+</tr>
+<tr>
+<td>跨职能协作频繁</td>
+<td>判断需交给评测、数据、标注、模型平台或回归团队继续处理</td>
+<td>每项任务必须有 owner、priority、evidence 与 acceptance</td>
+</tr>
+</tbody>
+</table>
+<figure class="diagram">
+  <figcaption>图 5-1｜核心用户任务与协作者<span class="figure-note">只有核心用户承担 Human Gate；其他角色接收或补齐证据。</span></figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="status-chip source">触发</span><h3>评测告警 / 场景候选</h3><p>用户收到可追溯 Case，而不是从海量数据开始检索。</p></div>
+    <div class="card"><span class="status-chip verified">核心责任</span><h3>判断证据与下一步</h3><p>采纳、驳回或补证，所有结论保留依据。</p></div>
+    <div class="card"><span class="status-chip source">协作者</span><h3>数据 · 标注 · 评测 · 模型 · 回归</h3><p>按任务包接收 owner、evidence 和 acceptance。</p></div>
+  </div>
+</figure>
+
+<h2 id="raci">RACI 简表</h2>
+<table>
+<thead>
+<tr>
+<th>决策/动作</th>
+<th>感知算法</th>
+<th>感知评测</th>
+<th>数据工程</th>
+<th>标注 QA</th>
+<th>模型平台</th>
+<th>回归/仿真</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case 复核与 Human Gate</td>
+<td><strong>A/R</strong></td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>评测协议与阈值解释</td>
+<td>C</td>
+<td><strong>A/R</strong></td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+</tr>
+<tr>
+<td>GT/prediction/lineage 补齐</td>
+<td>C</td>
+<td>C</td>
+<td><strong>R</strong></td>
+<td>R</td>
+<td><strong>A/R</strong></td>
+<td>I</td>
+</tr>
+<tr>
+<td>标注争议确认</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td><strong>A/R</strong></td>
+<td>I</td>
+<td>I</td>
+</tr>
+<tr>
+<td>对照实验与回归</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>I</td>
+<td>C</td>
+<td><strong>A/R</strong></td>
+</tr>
+</tbody>
+</table>
+<p>R=执行，A=最终负责，C=协作，I=知会。企业接入后需由真实组织结构重新校准。</p>
+<h1 id="6">6. 产品目标、范围与非目标</h1>
+<h2 id="_6">产品目标</h2>
+<p>让一个已触发 Case 从“分散证据与人工翻日志”，转化为：</p>
+<ul>
+<li><strong>可重算：</strong>指标由原始 GT、prediction 和版本化协议确定性重算；</li>
+<li><strong>可质疑：</strong>证据等级、缺口、限制和人工驳回都被正式记录；</li>
+<li><strong>可交接：</strong>任务包含 owner、evidence refs 与 acceptance；</li>
+<li><strong>可审计：</strong>Case、artifact、协议、AI 选择和人工判断形成连续记录。</li>
+</ul>
+<figure class="diagram">
+  <figcaption>图 6-1｜产品范围边界</figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="status-chip verified">IN SCOPE</span><h3>本轮闭环</h3><ul><li>单 Case 证据核验</li><li>确定性检测重算</li><li>闭集 AI 排序</li><li>Human Gate</li><li>本地任务包</li></ul></div>
+    <div class="card"><span class="status-chip boundary">OUT OF SCOPE</span><h3>明确不做</h3><ul><li>车端海量数据发现</li><li>完整评测平台</li><li>自动根因确认</li><li>自动训练与发布</li><li>自动写企业系统</li></ul></div>
+    <div class="card"><span class="status-chip planned">CONDITIONAL LATER</span><h3>有条件进入</h3><ul><li>真实工程师对照研究</li><li>企业只读 adapter</li><li>权限与审计</li><li>L3 实验验证器</li><li>审批后的任务写入</li></ul></div>
+  </div>
+</figure>
+
+<h2 id="_7">产品原则</h2>
+<ol>
+<li>缺失不是异常边角，而是正式产品状态。</li>
+<li>决策权不可被默认选项替代。</li>
+<li>AI 无权修改事实层和证据等级。</li>
+<li>没有用户价值证据，不因“用了 AI”继续扩张。</li>
+<li>一条闭环通过，再考虑平台化。</li>
+</ol>
+<h1 id="7-as-is-to-be">7. As-Is 假设与 To-Be 流程</h1>
+<figure class="diagram">
+  <figcaption>图 7-1｜As-Is / To-Be 对比<span class="figure-note">As-Is 来自公开流程资料和工具链推导，必须通过真实访谈校准。</span></figcaption>
+  <div class="compare">
+    <div class="panel">
+      <span class="status-chip hypothesis">待访谈核实</span>
+      <h3>As-Is：多系统手工组织</h3>
+      <div class="step-list">
+        <div class="step"><i>1</i><span>收到告警，在多个系统定位 scene / sample</span></div>
+        <div class="step"><i>2</i><span>查找 GT、prediction、模型版本与协议</span></div>
+        <div class="step"><i>3</i><span>手工运行或核对指标，回看目标与媒体</span></div>
+        <div class="step"><i>4</i><span>编写问题单、寻找 owner、跟踪补证</span></div>
+      </div>
+    </div>
+    <div class="bridge">→</div>
+    <div class="panel target">
+      <span class="status-chip verified">v0.4 技术闭环</span>
+      <h3>To-Be：证据门禁驱动</h3>
+      <div class="step-list">
+        <div class="step"><i>1</i><span>选择 Case，自动核验证据就绪度</span></div>
+        <div class="step"><i>2</i><span>按固定协议确定性重算并判定 L0–L2</span></div>
+        <div class="step"><i>3</i><span>LLM 闭集排序；工程师显式采纳或驳回</span></div>
+        <div class="step"><i>4</i><span>生成带 owner、evidence、acceptance 的任务包</span></div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<p>v0.4 已在确定性重算与 AI 之间加入<strong>逐目标 TP/FN/FP 复核工作区</strong>。官方 PointPillars case 展示由真实 matcher 结果派生的 23 条记录（11 FN、1 FP、11 TP），并允许在闭集标签中做人工标记；标记写入任务包 schema 1.1。当前相机媒体没有 prediction 框叠加，因此不能把媒体查看写成框级诊断能力。</p>
+<h2 id="_8">目标用户旅程</h2>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>用户问题</th>
+<th>系统响应</th>
+<th>失败恢复</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选择 Case</td>
+<td>这是什么来源、什么证据等级？</td>
+<td>展示来源、样本、模型与 disclosure</td>
+<td>来源不明则阻断</td>
+</tr>
+<tr>
+<td>核验证据</td>
+<td>GT/prediction/protocol 是否一致？</td>
+<td>schema、hash、binding 与 readiness</td>
+<td>缺失则停在 L0/L1 并生成补证任务</td>
+</tr>
+<tr>
+<td>评测重算</td>
+<td>指标能否从原始输入复算？</td>
+<td>过滤、匹配、TP/FN/FP 与门禁</td>
+<td>重算不一致则拒绝来值</td>
+</tr>
+<tr>
+<td>AI 辅助</td>
+<td>先看什么、交给谁？</td>
+<td>在既有候选/证据/任务中排序</td>
+<td>LLM 失败可安全降级；发布验收失败</td>
+</tr>
+<tr>
+<td>人工决策</td>
+<td>采纳还是驳回当前现象？</td>
+<td>无默认选择的 Human Gate；补证通过后续任务与 next gate 表达</td>
+<td>未完成不得生成任务包</td>
+</tr>
+<tr>
+<td>任务交接</td>
+<td>谁做什么、怎样算完成？</td>
+<td>本地任务包与 JSON 导出</td>
+<td>不自动写入企业系统</td>
+</tr>
+</tbody>
+</table>
+<h1 id="8">8. 专业场景语义：描述发生了什么，不替代根因</h1>
+<p>“雨夜高速”“黄昏路口”把道路、天气、时间和交通结构混在一个标签中，难以支撑检索、覆盖率统计与责任判断。AutoInsight 将场景事实、系统表征和证据成熟度拆开记录。</p>
+<figure class="diagram">
+  <figcaption>图 8-1｜八维工程语义分层<span class="figure-note">ODD/场景条件与系统根因之间设置明确红线。</span></figcaption>
+  <div class="semantic-stack">
+    <div class="semantic-item"><b>1 场景层级</b>功能场景 / 抽象场景 / 逻辑场景 / 具体场景</div>
+    <div class="semantic-item"><b>2 Scenery</b>道路形态、基础设施、静态设施</div>
+    <div class="semantic-item"><b>3 环境条件</b>光照、天气、路面、能见度</div>
+    <div class="semantic-item"><b>4 动态要素</b>车辆、VRU、密度、交互关系</div>
+    <div class="semantic-item"><b>5 自车行为</b>驾驶任务、机动、速度状态；无 CAN 不推断</div>
+    <div class="semantic-item"><b>6 触发事件</b>进入评测切片或人工队列的可观察事件</div>
+    <div class="semantic-item system"><b>7 系统表征</b>漏检、误检、匹配距离、指标越线</div>
+    <div class="semantic-item evidence"><b>8 证据成熟度</b>L0 场景 → L1 输出 → L2 现象 → L3 根因</div>
+  </div>
+  <div class="callout boundary"><strong>结论红线</strong>降雨、遮挡、密集行人等是场景条件；“训练数据不足”“模型结构不适配”等只能是待验证假设，除非有独立对照实验 artifact。</div>
+  <p class="source-note">语义结构参考 GB/T 46896-2025、ISO 34501:2022、ISO 34503:2023 与 ASAM OpenODD 1.0.0；L0–L3 是 AutoInsight 的产品门禁，不是上述标准的分级。</p>
+</figure>
+
+<h2 id="case">主演示 Case 的专业表达</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>表达</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景层级</td>
+<td>nuScenes 实采具体场景，mini_val，scene-0916</td>
+</tr>
+<tr>
+<td>Scenery</td>
+<td>停车设施内部道路、路侧泊车区、自行车停放设施</td>
+</tr>
+<tr>
+<td>环境条件</td>
+<td>日间；Singapore Queenstown；未从单帧推断天气细节</td>
+</tr>
+<tr>
+<td>动态要素</td>
+<td>多名行人、公交车、泊车车辆与停放两轮车</td>
+</tr>
+<tr>
+<td>自车行为</td>
+<td>内部通行；未读取 CAN 时不推断速度或机动</td>
+</tr>
+<tr>
+<td>触发事件</td>
+<td>pedestrian 单帧检测切片触发产品告警</td>
+</tr>
+<tr>
+<td>系统表征</td>
+<td>固定协议下 11 FN、1 FP、recall 50.00%</td>
+</tr>
+<tr>
+<td>证据成熟度</td>
+<td>L2 真实 baseline 评测现象；根因未确认</td>
+</tr>
+</tbody>
+</table>
+<h1 id="9-l0l3">9. L0–L3 证据门禁与允许结论</h1>
+<figure class="diagram">
+  <figcaption>图 9-1｜产品证据梯度<span class="figure-note">越高等级需要更多可独立核验的 artifact；LLM 无升级权限。</span></figcaption>
+  <div class="gate-ladder">
+    <div class="gate ready"><b>L0 · 场景候选</b><p>scene/sample 与 GT 可追溯。</p><small>允许：收录场景或请求补 prediction。禁止：称为模型异常。</small></div>
+    <div class="gate ready"><b>L1 · 输出对齐</b><p>指定 prediction artifact 与模型/生产者已绑定。</p><small>允许：进入评测。禁止：自报指标或异常。</small></div>
+    <div class="gate ready"><b>L2 · 评测现象</b><p>版本化协议可重算且规则实际触发。</p><small>允许：采纳待复核现象。禁止：直接确认根因或收益。</small></div>
+    <div class="gate future"><b>L3 · 根因确认</b><p>独立对照实验 artifact + 人工确认。</p><small>当前没有 verifier，所有请求均停留 L2。</small></div>
+  </div>
+</figure>
+
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>最低证据</th>
+<th>“采纳”的产品语义</th>
+<th>驳回/补证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>GT 与场景可追溯</td>
+<td>收录为高价值场景候选</td>
+<td>退回或补模型输出</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>L0 + 指定 prediction 绑定</td>
+<td>接受该输出进入评测</td>
+<td>修复版本、token、坐标系</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>L1 + 协议 + 本地重算 + alert 触发</td>
+<td>采纳评测异常为待复核现象</td>
+<td>修订口径、数据或绑定</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>L2 + 可核验对照实验 + reviewer</td>
+<td>确认实验支持的根因</td>
+<td>退回 L2 继续复核</td>
+</tr>
+</tbody>
+</table>
+<p>模拟 prediction fixture 虽可验证 L2 契约链路，其 claim scope 始终为 pipeline validation only，不代表真实模型性能。</p>
+<h1 id="10">10. 端到端产品使用流程</h1>
+<figure class="diagram">
+  <figcaption>图 10-1｜从 Case 到本地任务包的 7 步闭环</figcaption>
+  <div class="flow">
+    <div class="node"><strong>01 选择 Case</strong>来源、token、等级</div>
+    <div class="node"><strong>02 证据校验</strong>schema / hash / binding</div>
+    <div class="node"><strong>03 确定性重算</strong>filter / match / metric</div>
+    <div class="node ai"><strong>04 AI 排序</strong>候选 / evidence / task ID</div>
+    <div class="node"><strong>05 人工复核</strong>查看限制与证据</div>
+    <div class="node human"><strong>06 Human Gate</strong>采纳/驳回 + 理由</div>
+    <div class="node output"><strong>07 任务包</strong>owner / acceptance / JSON</div>
+  </div>
+  <div class="callout boundary"><strong>流程终点</strong>“复核任务准备完成”，不是“根因已经解决”。外部提交在当前原型中始终为 false。</div>
+</figure>
+
+<h2 id="_9">分支规则</h2>
+<ul>
+<li><strong>L0：</strong>允许查看场景并生成补 prediction / protocol 任务；界面必须阻止模型 bad case 表述。</li>
+<li><strong>L1：</strong>允许进入协议评测，但未实际触发 alert 时不能标 L2。</li>
+<li><strong>L2：</strong>允许采纳或驳回“评测现象”，并启动逐目标、阈值分层或标注复核。</li>
+<li><strong>L3：</strong>当前一律拒绝；只有未来 verifier 验证实验 payload、hash 和 lineage 后才可能进入。</li>
+<li><strong>LLM 失败：</strong>日常模式允许明确披露的规则降级；发布验收不得用降级冒充真实模型成功。</li>
+</ul>
+<h1 id="11">11. 产品功能架构与数据流</h1>
+<figure class="diagram">
+  <figcaption>图 11-1｜三层架构：事实、辅助、决策<span class="figure-note">权限从下往上逐步收窄，最终责任回到工程师。</span></figcaption>
+  <div class="architecture">
+    <div class="arch-layer">
+      <div class="arch-label">事实层<br>确定性</div>
+      <div class="arch-cells">
+        <div class="arch-cell"><strong>数据适配</strong><br>Case / GT / prediction / model ref</div>
+        <div class="arch-cell"><strong>完整性校验</strong><br>schema / hash / lineage / claim scope</div>
+        <div class="arch-cell"><strong>Evaluator</strong><br>filter / matcher / TP-FN-FP / metric</div>
+        <div class="arch-cell"><strong>Evidence Gate</strong><br>L0–L3 与结论模板</div>
+      </div>
+    </div>
+    <div class="arch-layer ai">
+      <div class="arch-label">辅助层<br>受约束 AI</div>
+      <div class="arch-cells">
+        <div class="arch-cell"><strong>意图整理</strong><br>理解复核目标</div>
+        <div class="arch-cell"><strong>闭集候选</strong><br>ranked hypothesis titles</div>
+        <div class="arch-cell"><strong>证据选择</strong><br>existing evidence refs</div>
+        <div class="arch-cell"><strong>任务排序</strong><br>existing review task IDs</div>
+      </div>
+    </div>
+    <div class="arch-layer human">
+      <div class="arch-label">决策层<br>人工负责</div>
+      <div class="arch-cells">
+        <div class="arch-cell"><strong>证据审查台</strong><br>来源、媒体、taxonomy、metric</div>
+        <div class="arch-cell"><strong>Human Gate</strong><br>候选、采纳/驳回、理由</div>
+        <div class="arch-cell"><strong>任务选择</strong><br>owner / priority / acceptance</div>
+        <div class="arch-cell"><strong>本地任务包</strong><br>audit trail / JSON export</div>
+      </div>
+    </div>
+  </div>
+</figure>
+
+<h2 id="_10">数据流</h2>
+<ol>
+<li>公开构建只加载仓库内脱敏合成 Case，并强制排除本地开放数据目录。</li>
+<li>完整性校验将 Case、GT、prediction、modelRef/producerRef 与 protocol 强绑定。</li>
+<li>Evaluator 从原始输入确定性重算指标；调用方提交的现成 metric 不能直接放行。</li>
+<li>Gate 根据实际可用证据给出等级和允许结论。</li>
+<li>确定性 Mock 只读取最小化结构化候选并返回既有枚举 ID；线上不配置外部模型凭据。</li>
+<li>本地复验返回值，拒绝未知候选、证据或任务。</li>
+<li>工程师完成 Human Gate 后生成本地任务包。</li>
+</ol>
+<h1 id="12">12. 核心功能与成熟度</h1>
+<figure class="diagram">
+  <figcaption>图 12-1｜功能成熟度矩阵<span class="figure-note">“已实现”“下一阶段”“企业接入”三种状态不混写。</span></figcaption>
+  <table>
+    <thead><tr><th>能力</th><th>v0.4 已实现并测试</th><th>下一阶段待验证</th><th>企业接入前</th></tr></thead>
+    <tbody>
+      <tr><td>Case / 资产导航</td><td>5 个 Case；总览、流程、任务、场景库、数据集独立页面</td><td>用真实工作流校准筛选与排序</td><td>只读事件平台适配</td></tr>
+      <tr><td>证据门禁</td><td>L0–L2；L3 拒绝</td><td>更细的 gate reason</td><td>企业协议注册表</td></tr>
+      <tr><td>检测评测</td><td>单 sample/class 重算；23 条逐目标 TP/FN/FP 复核</td><td>专家标记一致性与相机框叠加价值</td><td>多模型、多协议适配</td></tr>
+      <tr><td>AI</td><td>公开 Mock 闭集排序；页面和摘要显式标注</td><td>真实 LLM 增量价值研究（可选）</td><td>模型网关、成本与供应商治理</td></tr>
+      <tr><td>Human Gate</td><td>无默认值；理由与任务必填；匿名研究事件</td><td>真实用户可用性与误导率</td><td>身份、权限、审批链</td></tr>
+      <tr><td>任务包</td><td>schema 1.1；目标标记校验；externalSubmission=false</td><td>字段与真实下游工单对齐</td><td>任务系统映射、回执与重试</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2 id="v04">v0.4 关键落地：逐目标复核</h2>
+<p>真实工程师不能只看汇总 Recall。v0.4 工作区展示每个 TP/FN/FP 的 token 或 prediction ID、GT/prediction 距离、score、点数、visibility 和匹配状态，并允许“GT 有效、GT 争议、阈值相关、需媒体、无法判断”等闭集人工标记。自动化只验证记录来源、枚举和任务包一致性；它不替代专家判断，也不宣称这些目标已经完成专业复核。</p>
+<h1 id="13-ai">13. AI 必要性、权限与安全边界</h1>
+<p>确定性系统完全能够做 schema、hash、过滤、匹配、metric 和证据门禁。LLM 的必要性假设只在一个窄任务上：面对异构场景语义、证据引用和跨职能任务时，能否更快完成<strong>上下文匹配与优先级排序</strong>。</p>
+<figure class="diagram">
+  <figcaption>图 13-1｜系统、LLM 与工程师的权限分工</figcaption>
+  <div class="responsibility">
+    <div class="column"><span class="status-chip verified">确定性系统</span><h3>拥有事实权</h3><ul><li>校验 schema、hash、binding</li><li>过滤、匹配、重算指标</li><li>决定证据等级与错误</li><li>生成事实摘要与结论边界</li></ul></div>
+    <div class="column ai"><span class="status-chip source">LLM</span><h3>只有排序权</h3><ul><li>排序已有候选</li><li>选择已有 evidence ID</li><li>选择已有 task ID</li><li>不能新增事实、数值或等级</li></ul></div>
+    <div class="column human"><span class="status-chip hypothesis">工程师</span><h3>承担判断责任</h3><ul><li>查阅证据与限制</li><li>显式采纳或驳回现象</li><li>通过任务表达补证要求</li><li>填写依据并对结论负责</li></ul></div>
+  </div>
+  <div class="callout boundary"><strong>数据边界</strong>原始图像、点云、CAN、车辆标识和完整 GT/PRED 数组不发送给外部 LLM。当前公开原型只发送最小化结构化候选。</div>
+</figure>
+
+<h2 id="_11">闭集输出契约</h2>
+<p>LLM 只允许返回三组已有 ID：</p>
+<ul>
+<li>rankedHypothesisTitles：已有候选标题的排序；</li>
+<li>summaryEvidenceRefs：首位候选拥有的 evidence ID；</li>
+<li>reviewTaskIds：已有复核任务 ID。</li>
+</ul>
+<p>未知 ID、越权引用、自由生成 metric、试图升级 L2→L3 均由本地校验拒绝。用户可见的数字、model disclosure、单帧范围与根因限制由本地模板生成。</p>
+<h2 id="_12">产品退出条件</h2>
+<p>若 Rules-only 在真实试点中同样快、关键遗漏更少或解释成本更低，就保留规则模式，不为了保留“AI”扩大权限。</p>
+<h1 id="14">14. 数据与证据契约</h1>
+<figure class="diagram">
+  <figcaption>图 14-1｜Artifact lineage 强绑定<span class="figure-note">每条边都必须有 ID、版本或 hash；缺失不能自动补造。</span></figcaption>
+  <div class="lineage">
+    <div class="artifact"><b>Dataset</b>nuScenes mini<br>版本 + 包 hash</div>
+    <div class="artifact"><b>Sample</b>scene + sample token</div>
+    <div class="artifact"><b>GT</b>annotation 切片<br>过滤规则</div>
+    <div class="artifact"><b>Prediction</b>artifact ID<br>来源 + hash</div>
+    <div class="artifact"><b>Model Ref</b>family<br>checkpoint status</div>
+    <div class="artifact"><b>Protocol</b>类别 / 距离 / score / matcher</div>
+    <div class="artifact"><b>Evaluation</b>TP/FN/FP<br>metric + gate</div>
+    <div class="artifact"><b>Package</b>人工判断<br>任务与证据</div>
+  </div>
+</figure>
+
+<h2 id="_13">最低契约</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>必须字段</th>
+<th>关键拒绝条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case</td>
+<td>caseId、dataset split、scene/sample token、source disclosure</td>
+<td>来源或 token 不可追溯</td>
+</tr>
+<tr>
+<td>GT</td>
+<td>sample 绑定、类别、translation、点数/过滤状态</td>
+<td>sample 不一致或 schema 非法</td>
+</tr>
+<tr>
+<td>Prediction</td>
+<td>artifactId、source、hash、claimScope、sample token</td>
+<td>缺来源、hash、范围或样本错配</td>
+</tr>
+<tr>
+<td>ModelRef</td>
+<td>family、checkpoint/config disclosure</td>
+<td>非 fixture 缺 modelRef；缺口未披露</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>类别、距离、score、matcher、alert rule、version</td>
+<td>无版本或规则不完整</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>输入 hash、过滤计数、match 结果、metric、gate</td>
+<td>metric 与原始输入重算不一致</td>
+</tr>
+<tr>
+<td>Task Package</td>
+<td>case/evaluation refs、人工决策、任务、边界标志</td>
+<td>Human Gate 不完整</td>
+</tr>
+</tbody>
+</table>
+<p>官方 PointPillars artifact 没有发布精确 checkpoint/config。系统显式记录 checkpointStatus=not_published_in_artifact，而不是虚构 checkpoint hash。</p>
+<h1 id="15-case">15. 真实开放数据 Case：可重算，但不可放大</h1>
+<p>主演示使用完整 nuScenes v1.0-mini 的 mini_val 场景和 nuScenes 官方 PointPillars val prediction artifact。</p>
+<figure class="diagram">
+  <figcaption>图 15-1｜真实 Case 证据账本</figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="status-chip verified">真实输入</span><h3>nuScenes v1.0-mini</h3><p>10 scenes · 404 samples · 12 sensors · 31,206 sample_data · 18,538 annotations。</p></div>
+    <div class="card"><span class="status-chip verified">真实 prediction</span><h3>Official PointPillars artifact</h3><p>6,019 sample keys，3,009,500 predictions；精确 checkpoint/config 未公开。</p></div>
+    <div class="card"><span class="status-chip boundary">固定切片</span><h3>scene-0916 / sample d825…9aa</h3><p>pedestrian · 40 m · score ≥ 0.35 · BEV center distance ≤ 2 m。</p></div>
+  </div>
+  <div class="metric-board">
+    <div class="metric"><b>22</b><span>GT</span></div>
+    <div class="metric"><b>12</b><span>eligible PRED</span></div>
+    <div class="metric"><b>11</b><span>TP</span></div>
+    <div class="metric alert"><b>11</b><span>FN</span></div>
+    <div class="metric alert"><b>1</b><span>FP</span></div>
+    <div class="metric alert"><b>50.00%</b><span>Recall</span></div>
+  </div>
+  <div class="metric-board" style="margin-top:2mm">
+    <div class="metric" style="grid-column: span 2"><b>91.67%</b><span>Precision</span></div>
+    <div class="metric" style="grid-column: span 2"><b>0.463 m</b><span>matched center error / mATE</span></div>
+    <div class="metric alert" style="grid-column: span 2"><b>&lt; 80%</b><span>AutoInsight 单帧试点门槛</span></div>
+  </div>
+</figure>
+
+<h2 id="_14">可以证明</h2>
+<ul>
+<li>数据集、sample、GT、prediction artifact 与协议可以对齐；</li>
+<li>在当前单 sample / pedestrian / 固定产品协议下，可以确定性重算 11 TP、11 FN、1 FP；</li>
+<li>该切片触发 AutoInsight 的 L2 复核门禁。</li>
+</ul>
+<h2 id="_15">不能证明</h2>
+<ul>
+<li>不是 nuScenes 官方 mAP/NDS；</li>
+<li>不代表 PointPillars 的整体性能或精确 checkpoint；</li>
+<li>不代表任何企业或量产系统；</li>
+<li>不能从单帧 Recall 直接确认工程根因；</li>
+<li>80% 是试点产品阈值，不是行业或 nuScenes 官方门槛。</li>
+</ul>
+<h1 id="16-human-gate">16. Human Gate 与可审计任务包</h1>
+<p>AI 分析完成后，系统不会自动采纳任何结论。初始状态中候选、采纳/驳回和任务均无默认值，任务包按钮保持禁用。</p>
+<figure class="diagram">
+  <figcaption>图 16-1｜Human Gate 状态机</figcaption>
+  <div class="decision-flow">
+    <div class="box required"><strong>选择候选</strong><br>现象或待证假设</div>
+    <div class="box required"><strong>选择处理</strong><br>采纳 / 驳回</div>
+    <div class="box required"><strong>填写理由</strong><br>至少 4 个字符</div>
+    <div class="box required"><strong>选择任务</strong><br>至少 1 项</div>
+    <div class="box output"><strong>生成任务包</strong><br>绑定证据与人工判断</div>
+  </div>
+</figure>
+
+<h2 id="_16">任务包字段</h2>
+<ul>
+<li>唯一 package ID、case ID、gate level 与 disclosure；</li>
+<li>dataset/sample/GT/prediction/model/protocol/evaluation lineage；</li>
+<li>确定性指标快照和 alert 结果；</li>
+<li>工程师选择的候选、采纳/驳回、理由与时间；</li>
+<li>任务 type、owner、priority、evidenceRefs 与 acceptance；</li>
+<li>下一门禁 nextGate：任务完成后应补齐或验证的证据等级；</li>
+<li>边界标志：rootCauseConfirmed=false、modelEffectClaimAllowed=false、externalSubmission=false。</li>
+</ul>
+<h2 id="_17">主演示的两项任务</h2>
+<ol>
+<li><strong>执行 score threshold 与 visibility 分层敏感性复核</strong><br>
+   Owner：感知评测；固定 GT 与 matcher，对多档 score 进行分层并输出 token 级差异。</li>
+<li><strong>逐 token 复核 11 个 pedestrian FN 与 1 个 FP</strong><br>
+   Owner：感知算法；核对 visibility、GT 合法性、prediction score 与匹配状态。</li>
+</ol>
+<p>这些任务展示了从评测现象到跨职能行动的转换，但不表示任务已经提交到企业系统。</p>
+<h1 id="17">17. 原型信息架构与可用性</h1>
+<p>原型以 PC 工程工作台为目标，不是管理看板。页面主流程固定为：</p>
+<p><strong>案例与门禁 → AI 辅助分析 → 工程师决策 → 任务交接</strong></p>
+<figure class="diagram">
+  <figcaption>图 17-1｜真实 L2 Case 的证据就绪度<span class="figure-note">先确认来源与门禁，再允许 AI 参与。</span></figcaption>
+  <div class="screenshot-frame">
+    <img src="../validation/screenshots/autoinsight-v0.4-overview-1440x900.png" alt="AutoInsight v0.4 总览与五页导航">
+    <div class="screenshot-caption">真实界面截图｜1440×900｜官方 PointPillars Case｜GT、prediction、match policy、metric READY；Engineer decision PENDING。</div>
+  </div>
+</figure>
+
+<figure class="diagram">
+  <figcaption>图 17-2｜受约束分析与 Human Gate</figcaption>
+  <div class="card-grid">
+    <div class="screenshot-frame"><img src="../validation/screenshots/autoinsight-v0.4-target-review-1440x900.png" alt="AutoInsight 逐目标 TP FN FP 复核"><div class="screenshot-caption">23 条真实 matcher 结果在内层滚动区复核，并写入目标标记。</div></div>
+    <div class="screenshot-frame"><img src="../validation/screenshots/autoinsight-v0.4-human-package-1440x900.png" alt="AutoInsight Human Gate 与任务包"><div class="screenshot-caption">工程师显式判断后，本地任务包保留证据边界与目标标记。</div></div>
+  </div>
+</figure>
+
+<h2 id="_18">可用性基线</h2>
+<ul>
+<li>1440×900 为主验收视口，1920×1080 为补充视口；</li>
+<li>浏览器 100% 缩放；</li>
+<li>无横向溢出；</li>
+<li>可见文字不低于 11px，关键内容不低于 13px；</li>
+<li>切换 Case 自动清空旧分析，防止错配；</li>
+<li>L0 与 L2 使用不同允许动作；</li>
+<li>Human Gate 不提供默认答案；</li>
+<li>六路相机帧只用于原始场景回看；未绘制 GT/PRED 框时明确标注，不制造伪视觉证据。</li>
+</ul>
+<h1 id="18-ai">18. 产品指标与 AI 价值研究</h1>
+<h2 id="_19">北极星指标</h2>
+<p><strong>首次可行动结论耗时（TTFA）：</strong>从打开 Case 到生成经专家判定可执行、证据边界正确的任务包所需时间。</p>
+<figure class="diagram">
+  <figcaption>图 18-1｜指标树与 Rules vs LLM 对照研究</figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="number">TTFA</span><h4>效率</h4><p>中位耗时、跨系统跳转、人工编辑步骤。</p></div>
+    <div class="card"><span class="number">遗漏</span><h4>质量</h4><p>关键证据遗漏、必需任务遗漏、任务包一次完整率。</p></div>
+    <div class="card"><span class="number">0</span><h4>安全红线</h4><p>伪造证据、L0/L2 越级、不可重算指标进入任务包。</p></div>
+  </div>
+  <div class="compare">
+    <div class="panel"><span class="status-chip planned">实验条件 A</span><h3>Rules-only</h3><p>相同 Case、相同候选和任务集合，由固定规则排序。</p></div>
+    <div class="bridge">↔</div>
+    <div class="panel target"><span class="status-chip planned">实验条件 B</span><h3>LLM-assisted</h3><p>相同输入与权限边界，由 LLM 闭集排序。</p></div>
+  </div>
+  <p class="source-note">计划：3 名有实际经验的工程师 × 10 个 Case，被试内、顺序平衡；当前尚未执行。</p>
+</figure>
+
+<h2 id="_20">护栏指标</h2>
+<ul>
+<li>关键证据遗漏率；</li>
+<li>必需任务遗漏率；</li>
+<li>决策正确率与结论性修改量；</li>
+<li>任务包一次完整率；</li>
+<li>越级结论率与伪造证据率；</li>
+<li>LLM fallback 率；</li>
+<li>用户对排序有用性的主观评分。</li>
+</ul>
+<p>“TTFA 下降 30%”“任务包完整率达到 90%”仅是试点目标假设，不是现有收益。</p>
+<h2 id="_21">决策门</h2>
+<p>只有在<strong>无安全红线、TTFA 更低、关键遗漏不升高</strong>时，才继续小范围 LLM 试点；否则保留 Rules-only 或重新定义任务。</p>
+<h1 id="19">19. 异常、降级与安全</h1>
+<figure class="diagram">
+  <figcaption>图 19-1｜异常恢复矩阵<span class="figure-note">错误必须告诉用户缺什么、为什么阻断、怎样恢复。</span></figcaption>
+  <table>
+    <thead><tr><th>异常</th><th>系统动作</th><th>用户可做什么</th><th>允许结论</th></tr></thead>
+    <tbody>
+      <tr><td>真实场景缺 prediction</td><td>保持 L0，列出缺口</td><td>创建补模型输出任务</td><td>只称场景候选</td></tr>
+      <tr><td>artifact 来源/hash/claim scope 缺失</td><td>拒绝契约</td><td>补齐登记或重新导入</td><td>无</td></tr>
+      <tr><td>metric 与 GT/PRED 重算不一致</td><td>以失败结束，不信任来值</td><td>修订输入或协议</td><td>无</td></tr>
+      <tr><td>alert rule 未实际触发</td><td>最高停在 L1</td><td>检查协议与阈值</td><td>不能标 L2</td></tr>
+      <tr><td>Mock 接口不可用或非法引用</td><td>公开发布失败，不生成替代结论</td><td>修复接口或证据契约后重试</td><td>不得冒充真实模型推理</td></tr>
+      <tr><td>Human Gate 未完成</td><td>禁用生成按钮</td><td>完成候选、决策、理由、任务</td><td>不能生成任务包</td></tr>
+      <tr><td>任何 L3 请求</td><td>因缺 verifier 主动拒绝</td><td>先完成独立对照实验</td><td>保持 L2</td></tr>
+    </tbody>
+  </table>
+</figure>
+
+<h2 id="_22">企业安全边界</h2>
+<p>当前是脱敏合成数据的公开 Mock 原型，未实现 RBAC、DLP、持久审计、retention 与 vendor review。目标架构仍遵循“原始数据留域、最小结构化出域”：媒体、点云、CAN、车辆标识与未脱敏日志留在企业域内，只有经过字段白名单、去标识和审批的最小结构化证据可以进入获批模型服务。</p>
+<h2 id="_23">风险台账</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>概率 / 影响</th>
+<th>触发信号</th>
+<th>缓解措施</th>
+<th>Owner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单 Case 复核并非真实高频任务</td>
+<td>中 / 高</td>
+<td>访谈无法提供重复案例或显著等待成本</td>
+<td>先做 3 人 × 10 Case，不扩模块</td>
+<td>产品经理</td>
+</tr>
+<tr>
+<td>LLM 不优于 Rules-only</td>
+<td>中 / 中</td>
+<td>TTFA 无改善、遗漏或修改量上升</td>
+<td>保留规则模式，停止扩大模型权限</td>
+<td>产品 / 算法</td>
+</tr>
+<tr>
+<td>80% 门槛缺少业务价值</td>
+<td>高 / 中</td>
+<td>工程师持续驳回门槛而非 Case</td>
+<td>记录驳回原因，用历史分布与成本重新标定</td>
+<td>感知评测</td>
+</tr>
+<tr>
+<td>数据、模型或协议谱系错配</td>
+<td>中 / 高</td>
+<td>hash/binding 失败或无法复算</td>
+<td>只读适配、强绑定、错误即阻断</td>
+<td>数据 / MLOps</td>
+</tr>
+<tr>
+<td>原始数据或越级结论外泄</td>
+<td>低 / 极高</td>
+<td>请求含媒体/私有字段，或 L2 被写成根因</td>
+<td>最小 payload、DLP、审计、闭集输出与 Human Gate</td>
+<td>安全 / 平台</td>
+</tr>
+</tbody>
+</table>
+<h1 id="20">20. 企业接入路径与落地约束</h1>
+<figure class="diagram">
+  <figcaption>图 20-1｜从公开原型到企业工作流的控制面</figcaption>
+  <div class="timeline">
+    <div class="phase current"><h4>阶段 A｜公开 Mock 流</h4><p>脱敏合成 Case、确定性 Mock、Human Gate、人工任务包。</p><small>当前已完成；不配置外部模型或真实数据。</small></div>
+    <div class="phase"><h4>阶段 B｜只读适配</h4><p>读取 Case、GT、prediction、protocol、model lineage。</p><small>先验证数据契约和用户价值，不写外部系统。</small></div>
+    <div class="phase"><h4>阶段 C｜企业控制</h4><p>IAM/RBAC、DLP、审计、retention、供应商审批。</p><small>任一控制缺失，不进入生产数据。</small></div>
+    <div class="phase"><h4>阶段 D｜受控写入</h4><p>任务映射、schema version、idempotency、审批、回执与重试。</p><small>只有业务价值和安全门均通过才进入。</small></div>
+  </div>
+</figure>
+
+<h2 id="_24">接入前必须获得的企业输入</h2>
+<ul>
+<li>真实 Case ID、数据集、模型、协议和任务系统之间的映射；</li>
+<li>3–5 名目标工程师的工作流与基线；</li>
+<li>数据分级、字段出域、模型供应商和日志保留策略；</li>
+<li>车型/项目/角色维度的权限模型；</li>
+<li>评测协议注册、审批和回滚机制；</li>
+<li>任务系统 owner、状态、验收、幂等与回执规则。</li>
+</ul>
+<p>企业只读适配的通过条件不是“接口能连上”，而是同一 Case 的证据 lineage 可以跨系统复现，并且用户研究证明该流程值得继续。</p>
+<h1 id="21">21. 路线图、退出条件与产品判断</h1>
+<figure class="diagram">
+  <figcaption>图 21-1｜带决策门的路线图</figcaption>
+  <div class="timeline">
+    <div class="phase current"><span class="status-chip verified">已完成</span><h4>Phase 0｜公开闭环可用</h4><p>脱敏构建、确定性 Mock、Human Gate、任务包与 PC 发布门禁。</p><small>退出条件：链路不可复现、数据越界或结论越级。</small></div>
+    <div class="phase"><span class="status-chip planned">当前优先</span><h4>Phase 1｜用户价值</h4><p>复核与研究工具已就绪；执行 3 人 × 10 Case 的 Rules vs LLM 研究。</p><small>退出条件：任务不高频、AI 无增量或安全红线。</small></div>
+    <div class="phase"><span class="status-chip planned">有条件进入</span><h4>Phase 2｜企业适配</h4><p>只读 adapter、权限、DLP、审计、字段映射。</p><small>进入条件：真实价值成立且控制面获批。</small></div>
+    <div class="phase"><span class="status-chip boundary">远期</span><h4>Phase 3｜验证与写入</h4><p>L3 experiment verifier；审批后的外部任务写入。</p><small>不作为当前承诺。</small></div>
+  </div>
+</figure>
+
+<h2 id="_25">三项产品取舍</h2>
+<ol>
+<li><strong>先证据、后 AI：</strong>把确定性事实层做硬，减少模型自由生成的表面智能。</li>
+<li><strong>先单 Case、后平台：</strong>用一条可测闭环确认价值，避免重建已有重平台。</li>
+<li><strong>先用户研究、后权限扩张：</strong>只有 LLM 带来可量化增量，才讨论更复杂的能力。</li>
+</ol>
+<h1 id="22">22. 总结：已经证明什么，下一步验证什么</h1>
+<figure class="diagram">
+  <figcaption>图 22-1｜事实—假设—下一步</figcaption>
+  <div class="card-grid three">
+    <div class="card"><span class="status-chip verified">已验证事实</span><h3>公开闭环可复现</h3><p>脱敏 Case、证据规则、确定性 Mock、Human Gate、本地任务包和 PC 门禁已连通。</p></div>
+    <div class="card"><span class="status-chip hypothesis">未验证假设</span><h3>真实业务价值</h3><p>问题频率、基线耗时、80% 门槛价值、任务字段适配和 LLM 增量仍需真实团队验证。</p></div>
+    <div class="card"><span class="status-chip planned">下一步实验</span><h3>真实工程师对照研究</h3><p>使用已实现的条件锁定和匿名记录工具，以 3 名工程师、10 个 Case 比较 Rules-only 与 LLM-assisted。</p></div>
+  </div>
+</figure>
+
+<p>AutoInsight AI 当前最有价值的不是“AI 能说出一个原因”，而是把一个“看起来有问题”的告警变成<strong>可以重算、可以质疑、可以交接的工程对象</strong>。</p>
+<p>面向企业的下一步问题也因此非常具体：</p>
+<blockquote>
+<p>真实团队流程里，Case ID、模型版本、评测协议与复核任务最容易在哪一步断开？</p>
+</blockquote>
+<h1 id="a">附录 A｜术语与口径</h1>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>本项目定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Case</td>
+<td>被规则、评测或工程师触发，进入复核队列的最小工程对象</td>
+</tr>
+<tr>
+<td>GT</td>
+<td>Ground Truth；与 sample 绑定的参考标注</td>
+</tr>
+<tr>
+<td>Prediction artifact</td>
+<td>指定来源、hash、claim scope 与 sample 绑定的模型输出文件</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>类别映射、过滤、距离、score、matcher、alert rule 的版本化组合</td>
+</tr>
+<tr>
+<td>L0–L3</td>
+<td>AutoInsight 产品证据等级，不是行业标准</td>
+</tr>
+<tr>
+<td>L2 评测现象</td>
+<td>固定协议下本地重算且 alert 触发的待复核现象</td>
+</tr>
+<tr>
+<td>L3 根因确认</td>
+<td>需要独立可核验对照实验 artifact 与人工确认；当前未实现</td>
+</tr>
+<tr>
+<td>Human Gate</td>
+<td>无默认答案的人工决策门，要求候选、处理、理由与任务</td>
+</tr>
+<tr>
+<td>TTFA</td>
+<td>从打开 Case 到生成可行动任务包的首次可行动结论耗时</td>
+</tr>
+<tr>
+<td>mATE 0.463 m</td>
+<td>当前匹配 TP 的中心距离平均值；仅用于本产品切片描述</td>
+</tr>
+</tbody>
+</table>
+<h1 id="b">附录 B｜公开来源</h1>
+<ol>
+<li><a href="https://std.samr.gov.cn/gb/search/gbDetailed?id=473EBB99D6F9455EE06397BE0A0ABB9A">GB/T 46896-2025《道路车辆 自动驾驶系统测试场景 术语》</a>：全国标准信息公共服务平台。</li>
+<li><a href="https://www.iso.org/standard/78950.html">ISO 34501:2022</a> 与 <a href="https://www.iso.org/standard/78952.html">ISO 34503:2023</a>：测试场景术语与 ODD 规范。</li>
+<li><a href="https://publications.pages.asam.net/standards/ASAM_OpenODD/ASAM_OpenODD/latest/specification/06_model_concept/06_01_openodd_model.html">ASAM OpenODD</a> 与 <a href="https://www.asam.net/standards/detail/openscenario/">ASAM OpenSCENARIO</a>：运行条件与仿真场景表达。</li>
+<li>Motional / nuScenes：<a href="https://www.nuscenes.org/public/tutorials/nuscenes_tutorial.html">官方教程</a>、<a href="https://github.com/nutonomy/nuscenes-devkit/blob/master/python-sdk/nuscenes/eval/detection/README.md">Detection Task</a> 与 <a href="https://www.nuscenes.org/terms-of-use">Dataset Terms</a>。</li>
+<li>工具链官方资料：<a href="https://docs.ros.org/en/foxy/Tutorials/Beginner-CLI-Tools/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">ROS 2 rosbag2</a>、<a href="https://docs.cvat.ai/docs/getting_started/overview/">CVAT</a>、<a href="https://docs.voxel51.com/user_guide/evaluation.html">FiftyOne</a>、<a href="https://doc.dvc.org/start">DVC</a>、<a href="https://www.kubeflow.org/docs/components/pipelines/concepts/pipeline/">Kubeflow Pipelines</a>、<a href="https://www.mlflow.org/docs/latest/ml/model-registry/workflow/">MLflow Model Registry</a> 与 <a href="https://carla.readthedocs.io/en/0.9.13/ts_traffic_simulation_overview/">CARLA</a>。</li>
+<li>本项目公开文档：<a href="../research/closed-loop-toolchain.md">工具链调研</a>、<a href="../product/scenario-taxonomy.md">场景语义分类</a>、<a href="../product/evaluation-contract.md">评测证据契约</a>、<a href="../validation/open-data-shadow-test.md">开放数据影子测试</a>、<a href="../validation/test-report.md">测试报告</a>。</li>
+</ol>
+<h1 id="c">附录 C｜当前发布验收矩阵</h1>
+<table>
+<thead>
+<tr>
+<th>验收项</th>
+<th>方法</th>
+<th>当前证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服务可启动</td>
+<td>Node.js 20+ 本地服务</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>核心 happy path</td>
+<td>脱敏 L2 Case → Mock → Human Gate → task package</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>L0 证据不足</td>
+<td>缺 prediction/protocol 时阻断模型结论</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>指标可信</td>
+<td>从 GT/PRED/protocol 重算，拒绝来值错配</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>公开数据边界</td>
+<td>构建排除 <code>app/assets/open-data/</code>，仅含 2 个脱敏 Case</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>Mock LLM</td>
+<td><code>mode=mock</code>、确定性输出、明确非专家结论</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>自动化测试</td>
+<td>Node 测试</td>
+<td>63 / 63</td>
+</tr>
+<tr>
+<td>PC 可用性</td>
+<td>1440×900、1920×1080、100% 缩放</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>证据边界</td>
+<td>L0/L2 不越级；L3 主动拒绝</td>
+<td>已通过</td>
+</tr>
+<tr>
+<td>业务收益</td>
+<td>3 名工程师 × 10 Case 对照研究</td>
+<td>尚未执行</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>版本说明：</strong>本方案使用公开原型 v0.7 的实际能力作为基线；真实 LLM、真实用户研究和企业接入能力仍以“可选专项验证”“待验证”或“有条件进入”标记。原始数据、私有凭据与内部推演文档不进入公开交付物。</p></main>
+</body>
+</html>

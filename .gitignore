@@ -1,0 +1,46 @@
+# Internal product discussions (never publish to the public repository)
+/AGENT.md
+/AGENTS.md
+/prd/
+/internal/
+
+# Local secrets and environment overrides
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node / frontend
+node_modules/
+dist/
+build/
+.vite/
+.wrangler/
+coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime and private automotive data
+*.log
+tmp/
+data/raw/
+data/private/
+data/external/
+uploads/
+
+# Locally imported real open-driving frames (rebuild with npm run data:nuscenes)
+app/assets/open-data/

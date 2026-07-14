@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AutoInsight AI：证据驱动的自动驾驶 bad case 分析与闭环任务生成原型"
+    />
+    <title>AutoInsight AI · 场景与 Bad Case 证据审查</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <a class="brand" href="#overview" aria-label="AutoInsight AI 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span>
+            <strong>AutoInsight</strong>
+            <small>DATA LOOP COPILOT</small>
+          </span>
+        </a>
+
+        <nav class="nav-groups">
+          <div class="nav-group">
+            <p class="nav-label">工作空间</p>
+            <a class="nav-item active" href="#overview" data-route="overview" aria-current="page">
+              <span class="nav-icon">⌁</span>
+              总览
+            </a>
+            <a class="nav-item" href="#workflow" data-route="workflow">
+              <span class="nav-icon">◎</span>
+              处理流程
+              <span class="nav-count" id="nav-case-count">2</span>
+            </a>
+            <a class="nav-item" href="#tasks" data-route="tasks">
+              <span class="nav-icon">✓</span>
+              闭环任务
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <p class="nav-label">数据资产</p>
+            <a class="nav-item" href="#scenes" data-route="scenes"><span class="nav-icon">▤</span>场景库 <span class="nav-asset-count" id="nav-scene-count">0</span></a>
+            <a class="nav-item" href="#datasets" data-route="datasets"><span class="nav-icon">◇</span>数据集 <span class="nav-asset-count" id="nav-dataset-count">0</span></a>
+          </div>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="demo-badge">
+            <span class="status-dot"></span>
+            <div>
+              <strong>可复现演示环境</strong>
+              <small>脱敏案例 · 可复现</small>
+            </div>
+          </div>
+          <div class="profile">
+            <span class="avatar">PM</span>
+            <span><strong>产品演示账号</strong><small>感知算法工程师视角</small></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="top">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow"><span>AutoInsight AI</span><b>/</b> <span id="page-eyebrow">工作台总览</span></p>
+            <h1 id="page-title">一条 Case，四步完成证据复核</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="engine-pill" id="engine-mode"><i></i>正在检测分析引擎</span>
+            <span class="dataset-pill" id="case-dataset"><i></i> demo-set-2026.07</span>
+            <a class="doc-link" href="https://github.com/wzxsph/AutoInsight_AI/blob/main/docs/product/product-solution.md" target="_blank" rel="noreferrer" title="查看产品方案">产品方案 ↗</a>
+          </div>
+        </header>
+
+        <section class="app-view overview-view" id="overview-view" data-view="overview">
+          <div class="overview-hero">
+            <div>
+              <span class="view-kicker">SINGLE CASE REVIEW</span>
+              <h2>先核对证据，再让 AI 排序，最后由工程师决定。</h2>
+              <p>AutoInsight 把分散的 GT、prediction、评测协议和任务交接收进一条可审计流程。</p>
+              <div class="hero-actions">
+                <a class="primary-button" href="#workflow" data-start-workflow="evidence"><span>开始处理 Case</span><b>→</b></a>
+                <a class="secondary-button" href="#scenes">查看场景资产</a>
+              </div>
+            </div>
+            <div class="overview-case" aria-label="当前推荐案例">
+              <span>推荐从当前 Case 开始</span>
+              <strong id="overview-case-title">正在载入…</strong>
+              <div><b id="overview-case-level">—</b><small id="overview-case-source">—</small></div>
+            </div>
+          </div>
+
+          <section class="overview-flow" aria-labelledby="overview-flow-title">
+            <div class="section-heading">
+              <div><p class="kicker">HOW IT WORKS</p><h2 id="overview-flow-title">四步完成一次复核</h2></div>
+              <span class="flow-duration">演示约 4 分钟</span>
+            </div>
+            <div class="flow-cards">
+              <a href="#workflow" data-start-workflow="evidence"><span>01</span><strong>核对证据</strong><small>确认数据、模型与协议匹配</small></a>
+              <a href="#workflow" data-start-workflow="analysis"><span>02</span><strong>AI 排序</strong><small>只从已有候选与任务中选择</small></a>
+              <a href="#workflow" data-start-workflow="decision"><span>03</span><strong>人工决策</strong><small>显式采纳或驳回并说明依据</small></a>
+              <a href="#workflow" data-start-workflow="handoff"><span>04</span><strong>任务交接</strong><small>生成带证据与验收条件的任务包</small></a>
+            </div>
+          </section>
+
+          <div class="overview-stats">
+            <article><span>可用 Case</span><strong id="overview-case-count">0</strong><small>当前加载的公开案例</small></article>
+            <article><span>最高证据等级</span><strong>L2</strong><small>评测现象，不等于根因</small></article>
+            <article><span>人工门禁</span><strong>必需</strong><small>AI 不能自动提交任务</small></article>
+          </div>
+
+          <details class="boundary-details">
+            <summary>查看演示边界</summary>
+            <p>官方 PointPillars artifact 未公开精确 checkpoint/config；单帧 80% recall 是产品试点门槛，不是 nuScenes 官方 mAP/NDS，也不代表模型整体或量产表现。</p>
+          </details>
+        </section>
+
+        <section class="app-view workflow-view" id="workflow-view" data-view="workflow" hidden>
+          <section class="loop-progress" id="loop-progress" aria-label="本次分析闭环步骤">
+            <button class="loop-step active" id="workflow-stage-evidence" type="button" data-workflow-stage="evidence" data-loop-step="case">
+              <span>01</span><i></i><div><strong>证据核对</strong><small>已载入</small></div>
+            </button>
+            <button class="loop-step" id="workflow-stage-analysis" type="button" data-workflow-stage="analysis" data-loop-step="analysis">
+              <span>02</span><i></i><div><strong>AI 分析</strong><small>待运行</small></div>
+            </button>
+            <button class="loop-step" id="workflow-stage-decision" type="button" data-workflow-stage="decision" data-loop-step="decision">
+              <span>03</span><i></i><div><strong>人工决策</strong><small>未开始</small></div>
+            </button>
+            <button class="loop-step" id="workflow-stage-handoff" type="button" data-workflow-stage="handoff" data-loop-step="handoff">
+              <span>04</span><div><strong>任务交接</strong><small>未生成</small></div>
+            </button>
+          </section>
+
+          <details class="research-panel" id="research-panel">
+            <summary><span>Rules / LLM 对照研究（可选）</span><strong id="research-status">未启用</strong></summary>
+            <form class="research-form" id="research-form">
+              <label>匿名参与者编号<input id="research-participant" type="text" minlength="2" maxlength="40" placeholder="例如 P03" autocomplete="off" required /></label>
+              <label>实验条件<select id="research-condition"><option value="rules-only">Rules-only</option><option value="llm-assisted">LLM-assisted</option></select></label>
+              <button class="secondary-button" id="lock-research" type="submit">锁定 Case 与条件</button>
+              <button class="secondary-button" id="export-research" type="button" disabled>导出匿名记录</button>
+            </form>
+            <p>锁定后不能切换 Case 或条件；只记录时间、枚举 ID 和计数，不记录理由全文或原始媒体。</p>
+          </details>
+
+          <div class="workspace" id="workbench">
+          <section class="case-rail" aria-label="证据审查队列">
+            <div class="section-heading compact">
+              <div>
+                <p class="kicker">CASE QUEUE</p>
+                <h2>证据审查队列</h2>
+              </div>
+              <span class="queue-count" id="queue-count">2</span>
+            </div>
+            <label class="search-box" for="case-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="case-search" type="search" placeholder="搜索场景、标签或 ID" autocomplete="off" />
+            </label>
+            <div class="case-list" id="case-list"></div>
+          </section>
+
+          <section class="workflow-canvas">
+            <section class="workflow-stage-pane" data-workflow-pane="evidence" aria-labelledby="workflow-stage-evidence">
+            <div class="detail-head">
+              <div>
+                <div class="case-meta-line">
+                  <span class="severity" id="case-severity">P1</span>
+                  <span id="case-id">BC-20260708-0142</span>
+                  <span class="meta-divider"></span>
+                  <span id="case-timestamp">2026-07-08 21:43:18</span>
+                </div>
+                <h2 id="case-title">高速公路主线切入｜目标跟踪 ID 切换</h2>
+                <p class="case-summary" id="case-summary"></p>
+                <div class="data-provenance" id="data-provenance" hidden>
+                  <span id="provenance-badge">REAL OPEN DATA</span>
+                  <a id="provenance-link" href="#" target="_blank" rel="noreferrer"></a>
+                  <small id="provenance-license"></small>
+                </div>
+              </div>
+              <button class="ghost-button" id="copy-case-id" type="button">复制案例 ID</button>
+            </div>
+
+            <div class="evidence-subtabs" role="tablist" aria-label="证据核对视图">
+              <button class="active" type="button" data-evidence-tab="summary" role="tab" aria-selected="true">证据概览</button>
+              <button id="target-evidence-tab" type="button" data-evidence-tab="targets" role="tab" aria-selected="false">关联复核 <span id="target-tab-meta"><b id="target-anomaly-count">0</b> 异常 / <b id="target-tab-total">0</b> 全部</span></button>
+              <button type="button" data-evidence-tab="media" role="tab" aria-selected="false">原始全景 <span>6 CAM</span></button>
+            </div>
+
+            <div class="evidence-subpanel" data-evidence-panel="summary">
+
+            <section class="evidence-gate" id="evidence-gate" aria-labelledby="evidence-gate-title">
+              <div class="evidence-gate-head">
+                <div>
+                  <p class="kicker">MODEL EVIDENCE GATE</p>
+                  <h3 id="evidence-gate-title">模型证据就绪度</h3>
+                </div>
+                <span id="evidence-gate-level">L2</span>
+              </div>
+              <div class="evidence-gate-flow" id="evidence-gate-flow"></div>
+              <div class="evidence-gate-summary">
+                <span id="evidence-disclosure-badge"></span>
+                <p id="evidence-disclosure-text"></p>
+              </div>
+              <div class="evidence-gate-evaluation" id="evidence-gate-evaluation" hidden></div>
+              <details class="inline-details">
+                <summary>查看 artifact lineage</summary>
+                <div class="evidence-gate-lineage" id="evidence-gate-lineage"></div>
+              </details>
+            </section>
+
+            <details class="secondary-details">
+              <summary><span>专业场景语义</span><small>道路、环境、动态要素与系统表征分层</small></summary>
+              <section class="scenario-taxonomy" aria-labelledby="scenario-taxonomy-title">
+              <div class="taxonomy-head">
+                <div>
+                  <p class="kicker">SCENARIO TAXONOMY</p>
+                  <h3 id="scenario-taxonomy-title">场景语义分类</h3>
+                </div>
+                <span id="scenario-standard"></span>
+              </div>
+              <div class="taxonomy-grid" id="scenario-taxonomy-grid"></div>
+              <p class="taxonomy-note">ODD 条件按标准分类；“系统表征”和“证据成熟度”为 AutoInsight 的分析门禁，不把环境条件直接当作根因。</p>
+              </section>
+            </details>
+
+            <div class="metric-grid" id="metric-grid"></div>
+            </div>
+
+            <div class="evidence-subpanel" data-evidence-panel="targets" hidden>
+            <section class="target-review" id="target-review" aria-labelledby="target-review-title">
+              <div class="target-review-head">
+                <div><p class="kicker">LINKED TARGET REVIEW</p><h3 id="target-review-title">目标—场景关联复核</h3></div>
+                <div class="target-review-progress"><strong id="target-review-progress">0 / 0</strong><small>已判断</small></div>
+              </div>
+              <p class="target-review-instruction"><strong>判断顺序：</strong>选择目标 → 核对真实相机画面与 GT / PRED 投影 → 阅读匹配规则 → 再记录人工结论。系统状态不是人工结论。</p>
+              <div class="target-review-empty" id="target-review-empty" hidden>当前 Case 没有可用的目标级评测明细。</div>
+              <div class="target-review-workspace">
+                <div class="target-review-list-pane">
+                  <div class="target-review-toolbar" role="group" aria-label="目标状态筛选">
+                    <button class="active" type="button" data-target-filter="ALL">全部 <span id="target-count-all">0</span></button>
+                    <button type="button" data-target-filter="FN">FN <span id="target-count-fn">0</span></button>
+                    <button type="button" data-target-filter="FP">FP <span id="target-count-fp">0</span></button>
+                    <button type="button" data-target-filter="TP">TP <span id="target-count-tp">0</span></button>
+                  </div>
+                  <div class="target-table-wrap" id="target-table-wrap">
+                    <table class="target-table">
+                      <thead><tr><th>状态</th><th>目标</th><th>距离</th><th>证据 / 结论</th></tr></thead>
+                      <tbody id="target-review-body"></tbody>
+                    </table>
+                  </div>
+                </div>
+                <aside class="target-evidence-detail" id="target-evidence-detail" aria-live="polite">
+                  <div class="target-evidence-placeholder">
+                    <span>01</span>
+                    <strong>先从左侧选择一个目标</strong>
+                    <p>右侧会定位其真实相机视角，并把 GT 与 prediction 的投影和匹配依据放在同一处。</p>
+                  </div>
+                </aside>
+              </div>
+              <p class="target-review-note">投影框是由 nuScenes 3D box 与标定参数计算出的 2D 包络，不是原生 2D 标注；最终判断仍需结合点云、时序与标注规范。</p>
+            </section>
+            </div>
+
+            <div class="evidence-subpanel" data-evidence-panel="media" hidden>
+            <div class="evidence-layout">
+              <article class="scene-card">
+                <div class="card-topline">
+                  <div><span class="live-dot"></span><span id="scene-source-title">事件窗口回放</span></div>
+                  <span id="scene-sensor-label">CAM-FRONT · 10 FPS</span>
+                </div>
+                <div class="scene-visual" id="scene-visual" role="img" aria-label="高速公路主线 Cut-in 合成场景示意图">
+                  <img class="open-data-image" id="scene-open-image" alt="" hidden />
+                  <div class="sky-glow"></div>
+                  <div class="rain rain-a"></div>
+                  <div class="rain rain-b"></div>
+                  <div class="road">
+                    <span class="lane lane-left"></span>
+                    <span class="lane lane-right"></span>
+                  </div>
+                  <div class="vehicle ego"><span>EGO</span></div>
+                  <div class="vehicle target"><span id="scene-target-label">ID 744</span></div>
+                  <div class="detection-box"><span id="scene-detection-label">0.31 · LOW</span></div>
+                  <div class="hud hud-left" id="scene-time-label">T − 0.21s</div>
+                  <div class="hud hud-right" id="scene-environment-label">8 lux · 小雨</div>
+                </div>
+                <div class="playback" id="playback">
+                  <button id="playback-button" type="button" aria-label="播放事件窗口">▶</button>
+                  <span id="playback-start">T−1.5s</span>
+                  <div class="scrubber"><i></i><b></b></div>
+                  <span id="playback-end">T+0.5s</span>
+                  <em id="playback-label">2.0s window</em>
+                </div>
+                <div class="open-data-gallery" id="open-data-gallery" aria-label="真实开放数据视图" hidden></div>
+              </article>
+
+              <article class="timeline-card">
+                <div class="card-title-row">
+                  <div><p class="kicker">EVENT TRACE</p><h3>事件时间线</h3></div>
+                  <span class="source-count" id="source-count">4 路证据</span>
+                </div>
+                <div class="timeline" id="timeline"></div>
+              </article>
+            </div>
+            </div>
+
+            <div class="stage-action-row">
+              <div><strong>证据核对完成后</strong><small>进入 AI 分析；模型不会读取原始图像与点云。</small></div>
+              <button class="primary-button" id="go-analysis" type="button" data-go-stage="analysis"><span>下一步：AI 分析</span><b>→</b></button>
+            </div>
+            </section>
+
+            <section class="workflow-stage-pane" data-workflow-pane="analysis" aria-labelledby="workflow-stage-analysis" hidden>
+            <div class="stage-context-bar"><span>当前 Case</span><strong id="analysis-case-title">—</strong><small id="analysis-case-level">—</small></div>
+
+            <section class="copilot-card" aria-labelledby="copilot-title">
+              <div class="copilot-head">
+                <span class="ai-orbit" aria-hidden="true"><i></i><b>AI</b></span>
+                <div>
+                  <p class="kicker">EVIDENCE COPILOT</p>
+                  <h3 id="copilot-title">你想从这个案例中确认什么？</h3>
+                </div>
+                <span class="guardrail-chip">证据约束已开启</span>
+              </div>
+
+              <div class="prompt-chips" aria-label="推荐问题">
+                <button type="button" data-prompt="分析当前系统异常表征的候选原因，并给出证据链">分析系统表征</button>
+                <button type="button" data-prompt="基于当前证据生成数据、标注和回归闭环任务">生成闭环任务</button>
+                <button type="button" data-prompt="这个异常还缺少哪些证据，结论有什么限制">检查证据缺口</button>
+              </div>
+
+              <form class="prompt-form" id="analysis-form">
+                <label class="sr-only" for="prompt-input">分析问题</label>
+                <textarea
+                  id="prompt-input"
+                  rows="2"
+                  placeholder="例如：分析高速公路主线 Cut-in 场景中的 MOT ID Switch，并生成闭环任务…"
+                ></textarea>
+                <div class="prompt-actions">
+                  <span>不会生成超出当前案例证据范围的结论</span>
+                  <button class="primary-button" id="run-analysis" type="submit">
+                    <span>运行证据分析</span><b>→</b>
+                  </button>
+                </div>
+              </form>
+
+              <div class="analysis-error" id="analysis-error" role="alert" hidden></div>
+            </section>
+
+            <section class="analysis-empty" id="analysis-empty">
+              <span class="empty-mark">⌁</span>
+              <div><strong>分析结果将在这里展开</strong><p>选择推荐问题或输入分析意图，查看可追溯的归因候选与闭环任务。</p></div>
+            </section>
+
+            <section class="analysis-result" id="analysis-result" aria-live="polite" hidden>
+              <div class="result-heading">
+                <div>
+                  <p class="kicker">ANALYSIS REPORT</p>
+                  <h2>证据化分析报告</h2>
+                  <p id="result-headline"></p>
+                  <div class="ai-summary" id="ai-summary" hidden><span>LLM SYNTHESIS · EVIDENCE BOUND</span><p id="result-ai-summary"></p><div class="ai-summary-refs" id="ai-summary-refs"></div></div>
+                  <span class="result-engine" id="result-engine"></span>
+                </div>
+                <div class="decision-badge"><i></i><span><small>决策状态</small><strong id="decision-status">待工程师确认</strong></span></div>
+              </div>
+
+              <div class="confidence-strip">
+                <div><span>首位判断状态</span><strong id="top-evidence-level">待分析</strong></div>
+                <p>状态来自本地证据契约；LLM 只调整既有候选顺序，不生成概率，也不构成因果证明。</p>
+              </div>
+
+              <div class="result-section">
+                <div class="result-section-title"><span>01</span><div><h3>评测观察与待证假设</h3><p>每个判断都绑定可回看证据，不把系统现象直接写成根因</p></div></div>
+                <div class="hypothesis-list" id="hypothesis-list"></div>
+              </div>
+
+              <details class="result-details">
+                <summary>查看完整证据链</summary>
+                <div class="result-section">
+                <div class="result-section-title"><span>02</span><div><h3>证据链</h3><p>跨模态事件窗口已按时间对齐</p></div></div>
+                <div class="evidence-table-wrap">
+                  <table class="evidence-table">
+                    <thead><tr><th>证据</th><th>来源 / 时间</th><th>关键值</th><th>观察</th></tr></thead>
+                    <tbody id="evidence-table-body"></tbody>
+                  </table>
+                </div>
+                </div>
+              </details>
+
+              <div class="result-section" id="task-suggestions">
+                <div class="result-section-title"><span>03</span><div><h3>闭环任务建议</h3><p>从结论进入可验收的下一步</p></div></div>
+                <div class="task-grid" id="task-grid"></div>
+              </div>
+
+              <details class="result-details caution">
+                <summary>查看限制与人工复核重点</summary>
+                <div class="limitations attached">
+                  <div class="limitations-icon">!</div>
+                  <div>
+                    <h3>使用限制与人工确认点</h3>
+                    <ul id="limitations-list"></ul>
+                    <div class="review-focus" id="review-focus"></div>
+                  </div>
+                </div>
+              </details>
+
+              <div class="stage-action-row compact-action">
+                <div><strong>分析结果只是一组待复核建议</strong><small>下一步必须由工程师显式选择、填写依据并选择任务。</small></div>
+                <button class="primary-button" id="go-decision" type="button" data-go-stage="decision"><span>下一步：人工决策</span><b>→</b></button>
+              </div>
+            </section>
+            </section>
+
+            <section class="workflow-stage-pane" data-workflow-pane="decision" aria-labelledby="workflow-stage-decision" hidden>
+              <div class="stage-context-bar"><span>Human Gate</span><strong id="decision-case-title">请先完成 AI 分析</strong><small>无默认选择</small></div>
+
+              <section class="decision-section" id="decision-workspace" aria-labelledby="decision-title">
+                <div class="result-section-title decision-title-row">
+                  <span>04</span>
+                  <div>
+                    <h3 id="decision-title">工程师决策与任务交接</h3>
+                    <p>把 AI 建议转成可审计的人类判断，不直接写入生产系统</p>
+                  </div>
+                  <span class="human-chip">HUMAN GATE</span>
+                </div>
+
+                <form class="decision-form" id="decision-form">
+                  <div class="decision-panel">
+                    <div class="field-heading">
+                      <span>STEP A</span>
+                      <div><strong id="decision-step-title">确认候选判断</strong><small id="decision-step-help">选择本次要处理的 AI 建议</small></div>
+                    </div>
+                    <div class="hypothesis-selector" id="hypothesis-selector"></div>
+
+                    <div class="decision-context" id="decision-context"></div>
+
+                    <div class="decision-options" aria-label="工程师决策">
+                      <button class="decision-option accepted" type="button" data-decision="accepted" aria-pressed="false">
+                        <i>✓</i><span><strong id="decision-accepted-label">采纳当前证据判断</strong><small id="decision-accepted-help">按证据等级进入下一门禁，不自动确认根因</small></span>
+                      </button>
+                      <button class="decision-option rejected" type="button" data-decision="rejected" aria-pressed="false">
+                        <i>×</i><span><strong id="decision-rejected-label">驳回证据或评测口径</strong><small id="decision-rejected-help">记录原因并修订证据、协议或任务范围</small></span>
+                      </button>
+                    </div>
+
+                    <label class="decision-note" for="decision-reason">
+                      <span id="decision-reason-title">决策依据（必填）</span>
+                      <textarea id="decision-reason" rows="3" aria-required="true" placeholder="例如：现有证据支持进入对照实验，但尚不能确认根因"></textarea>
+                      <small id="decision-reason-help">采纳或驳回都必须记录依据，并随任务包导出。</small>
+                    </label>
+                  </div>
+
+                  <div class="task-select-panel">
+                    <div class="field-heading">
+                      <span>STEP B</span>
+                      <div><strong>选择后续任务</strong><small>至少保留一项，避免分析停留在报告</small></div>
+                    </div>
+                    <div class="task-selector" id="task-selector"></div>
+                    <div class="handoff-summary">
+                      <span>已选择 <strong id="selected-task-count">0</strong> 项任务</span>
+                      <span>外部系统状态 <strong>尚未提交</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="decision-submit-row">
+                    <div>
+                      <strong>生成本地闭环任务包</strong>
+                      <small>包含 case、决策、证据引用、负责人和验收条件</small>
+                    </div>
+                    <button class="primary-button decision-submit" id="generate-package" type="submit">
+                      <span>确认决策并生成</span><b>→</b>
+                    </button>
+                  </div>
+                  <div class="decision-error" id="decision-error" role="alert" hidden></div>
+                </form>
+              </section>
+            </section>
+
+            <section class="workflow-stage-pane" data-workflow-pane="handoff" aria-labelledby="workflow-stage-handoff" hidden>
+              <div class="stage-context-bar"><span>Handoff</span><strong id="handoff-case-title">等待任务包</strong><small>仅本地生成</small></div>
+              <section class="handoff-empty" id="handoff-empty">
+                <span>04</span>
+                <div><strong>任务包尚未生成</strong><p>完成工程师决策后，这里会显示证据引用、负责人和验收条件。</p></div>
+                <button class="secondary-button" type="button" data-go-stage="decision">返回人工决策</button>
+              </section>
+
+              <section class="handoff-package" id="handoff-package" aria-live="polite" hidden>
+                  <header class="package-head">
+                    <div class="package-status"><i>✓</i><span><small>任务包已生成</small><strong id="package-id"></strong></span></div>
+                    <button class="package-download" id="download-package" type="button">导出 JSON ↓</button>
+                  </header>
+                  <div class="package-grid">
+                    <div><small>工程师决策</small><strong id="package-decision"></strong></div>
+                    <div><small>候选原因</small><strong id="package-hypothesis"></strong></div>
+                    <div><small>证据引用</small><div class="package-evidence" id="package-evidence"></div></div>
+                    <div><small>跨职能任务</small><strong id="package-task-summary"></strong></div>
+                  </div>
+                  <div class="package-task-list" id="package-task-list"></div>
+                  <footer><i>i</i><span><strong id="package-footer-title">人工门禁已记录，外部提交未执行</strong><small id="package-footer-help">负责人确认范围后，再提交至企业数据、标注或测试平台。</small></span></footer>
+              </section>
+            </section>
+          </section>
+        </div>
+        </section>
+
+        <section class="app-view task-center-view" id="tasks-view" data-view="tasks" hidden>
+          <div class="view-intro">
+            <div><span class="view-kicker">CLOSURE TASKS</span><h2>闭环任务</h2><p>只展示已绑定证据、负责人和验收条件的任务。</p></div>
+            <a class="primary-button" href="#workflow" data-start-workflow="decision"><span>继续当前复核</span><b>→</b></a>
+          </div>
+          <div class="task-center-summary">
+            <article><span>当前任务包</span><strong id="task-center-package-status">未生成</strong></article>
+            <article><span>已选任务</span><strong id="task-center-selected-count">0</strong></article>
+            <article><span>外部提交</span><strong>关闭</strong></article>
+          </div>
+          <section class="task-center-panel">
+            <div class="section-heading"><div><p class="kicker">CURRENT CASE</p><h2 id="task-center-case-title">当前 Case 的候选任务</h2></div></div>
+            <div class="task-center-list" id="task-center-list"></div>
+          </section>
+        </section>
+
+        <section class="app-view asset-view" id="scenes-view" data-view="scenes" hidden>
+          <div class="view-intro">
+            <div><span class="view-kicker">SCENE LIBRARY</span><h2>场景库</h2><p>按专业场景语义管理已接入 Case，并保留来源与证据等级。</p></div>
+            <a class="primary-button" href="#workflow" data-start-workflow="evidence"><span>进入证据复核</span><b>→</b></a>
+          </div>
+          <div class="asset-toolbar">
+            <label class="search-box" for="scene-search"><span aria-hidden="true">⌕</span><input id="scene-search" type="search" placeholder="搜索场景、道路或触发事件" autocomplete="off" /></label>
+            <div class="asset-filters" role="group" aria-label="证据等级筛选">
+              <button class="active" type="button" data-scene-filter="ALL">全部</button>
+              <button type="button" data-scene-filter="L0">L0 候选</button>
+              <button type="button" data-scene-filter="L2">L2 评测</button>
+            </div>
+          </div>
+          <div class="scene-library" id="scene-library"></div>
+        </section>
+
+        <section class="app-view asset-view" id="datasets-view" data-view="datasets" hidden>
+          <div class="view-intro">
+            <div><span class="view-kicker">DATASET REGISTRY</span><h2>数据集</h2><p>区分真实数据、官方 prediction、模拟夹具和合成演示。</p></div>
+            <a class="secondary-button" href="../docs/validation/open-data-shadow-test.md">查看校验说明 ↗</a>
+          </div>
+          <div class="dataset-overview">
+            <article><span>完整 mini</span><strong>10 scenes</strong><small>404 samples · 12 sensors</small></article>
+            <article><span>官方 prediction</span><strong>6,019 keys</strong><small>3,009,500 predictions</small></article>
+            <article><span>仓库策略</span><strong>只跟踪说明</strong><small>原始资产保持本地</small></article>
+          </div>
+          <div class="dataset-registry" id="dataset-registry"></div>
+        </section>
+
+        <footer class="footer">
+          <span>AutoInsight AI · Product Prototype</span>
+          <span>公开演示数据 · 结论可追溯 · Human-in-the-loop</span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

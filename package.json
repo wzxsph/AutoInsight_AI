@@ -1,0 +1,36 @@
+{
+  "name": "autoinsight-ai",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "Evidence-grounded autonomous-driving bad-case analysis prototype",
+  "scripts": {
+    "dev": "node scripts/server.mjs",
+    "build:public": "node scripts/build-public.mjs",
+    "docs:build": "python3 scripts/build_deliverables.py",
+    "data:nuscenes:download": "node scripts/download-nuscenes-mini.mjs",
+    "data:nuscenes:base": "node scripts/import-nuscenes-mini.mjs",
+    "data:nuscenes:prediction-fixture": "node scripts/build-nuscenes-eval-fixture.mjs",
+    "data:nuscenes": "node scripts/import-nuscenes-mini.mjs && node scripts/build-nuscenes-eval-fixture.mjs",
+    "data:pointpillars:download": "node scripts/download-pointpillars-baseline.mjs",
+    "data:pointpillars:import": "node scripts/import-pointpillars-mini-val.mjs",
+    "data:pointpillars": "node scripts/download-pointpillars-baseline.mjs && node scripts/import-pointpillars-mini-val.mjs",
+    "data:open": "npm run data:nuscenes:download && npm run data:nuscenes && npm run data:pointpillars",
+    "data:nuscenes:tutorial": "node scripts/import-nuscenes-sample.mjs",
+    "test:open-data": "node scripts/validate-open-data.mjs",
+    "test:acceptance": "node scripts/validate-release.mjs",
+    "test:public-build": "node scripts/validate-public-build.mjs",
+    "lint": "node --check app/app.js && node --check app/assets.mjs && node --check app/core.mjs && node --check app/evaluation.mjs && node --check app/mock-api.mjs && node --check app/data/cases.mjs && node --check functions/api/status.js && node --check functions/api/analyze.js && node --check scripts/server.mjs && node --check scripts/build-public.mjs && node --check scripts/validate-public-build.mjs && node --check scripts/lib/prediction-integrity.mjs && node --check scripts/lib/nuscenes-projection.mjs && node --check scripts/download-nuscenes-mini.mjs && node --check scripts/download-pointpillars-baseline.mjs && node --check scripts/import-nuscenes-mini.mjs && node --check scripts/build-nuscenes-eval-fixture.mjs && node --check scripts/import-pointpillars-mini-val.mjs && node --check scripts/import-nuscenes-sample.mjs && node --check scripts/validate-open-data.mjs && node --check scripts/validate-release.mjs && python3 -m py_compile scripts/build_deliverables.py",
+    "test": "node --test",
+    "check": "npm run lint && npm test",
+    "check:public": "npm run check && npm run build:public && npm run test:public-build",
+    "check:release": "npm run check:public",
+    "check:integration": "npm run check && npm run data:open && npm run test:open-data && npm run test:acceptance"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}

@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AutoInsight AI 使用流程、异常恢复、演示导览与产品边界">
+  <title>AutoInsight AI｜产品使用指南与演示导览</title>
+  <style>:root {
+  --navy: #102a43;
+  --navy-2: #173f5f;
+  --teal: #0f766e;
+  --teal-soft: #e4f4f1;
+  --blue: #2463a8;
+  --blue-soft: #eaf2fb;
+  --amber: #9a6514;
+  --amber-soft: #fff5dc;
+  --violet: #66588c;
+  --violet-soft: #f0edf7;
+  --red: #a94442;
+  --red-soft: #fff0ee;
+  --green: #126b55;
+  --green-soft: #e6f4ee;
+  --ink: #172b3a;
+  --muted: #5d6d79;
+  --line: #d9e2e8;
+  --paper: #ffffff;
+  --canvas: #edf2f5;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 14px; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--canvas);
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.68;
+}
+
+main.report {
+  width: 210mm;
+  margin: 18px auto;
+  padding: 15mm 15mm 18mm;
+  background: var(--paper);
+  box-shadow: 0 14px 44px rgba(16, 42, 67, .13);
+}
+
+h1, h2, h3, h4 { color: var(--navy); line-height: 1.3; }
+h1 { margin: 0 0 7mm; padding-bottom: 3mm; border-bottom: 2px solid var(--teal); font-size: 25px; break-before: page; }
+h2 { margin: 7mm 0 3mm; font-size: 19px; }
+h3 { margin: 5mm 0 2mm; font-size: 15.5px; }
+h4 { margin: 4mm 0 1.5mm; font-size: 13.5px; }
+p { margin: 0 0 3.2mm; }
+ul, ol { margin: 2mm 0 4mm; padding-left: 6mm; }
+li { margin: 1mm 0; }
+strong { color: #102a43; }
+a { color: #135f9b; text-decoration: none; }
+code { padding: 0 .25em; color: #173f5f; background: #f0f4f7; border-radius: 3px; font-family: "Noto Sans Mono", monospace; }
+pre { padding: 4mm; overflow: hidden; color: #e6eef5; background: #132f46; border-radius: 7px; font-size: 10.5px; line-height: 1.55; }
+pre code { padding: 0; color: inherit; background: transparent; border-radius: 0; }
+blockquote { margin: 4mm 0; padding: 3.5mm 5mm; color: var(--navy); background: #f3f8fa; border-left: 4px solid var(--teal); }
+
+table { width: 100%; margin: 3mm 0 5mm; border-collapse: collapse; font-size: 10.7px; line-height: 1.48; break-inside: avoid; }
+th, td { padding: 2.3mm 2.4mm; vertical-align: top; border: 1px solid var(--line); }
+th { color: var(--navy); background: #eef4f7; font-weight: 700; }
+tr:nth-child(even) td { background: #fbfcfd; }
+
+.cover {
+  min-height: 253mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  break-after: page;
+  background:
+    radial-gradient(circle at 100% 0, rgba(15,118,110,.17), transparent 34%),
+    linear-gradient(150deg, #f8fcfd 0%, #fff 61%);
+}
+.cover .eyebrow { margin-top: 8mm; color: var(--teal); font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.cover h1 { max-width: 155mm; margin: 5mm 0; padding: 0; border: 0; font-size: 35px; line-height: 1.22; break-before: auto; }
+.cover .subtitle { max-width: 148mm; color: #425d6e; font-size: 18px; line-height: 1.55; }
+.cover .meta { color: var(--muted); font-size: 11.5px; }
+.cover-mark { width: 23mm; height: 4px; margin: 6mm 0; background: linear-gradient(90deg, var(--teal), #70c7bc); border-radius: 999px; }
+
+.badge-row { display: flex; flex-wrap: wrap; gap: 2mm; margin: 4mm 0; }
+.badge, .status-chip { display: inline-flex; align-items: center; gap: 1.2mm; padding: 1.1mm 2.4mm; border-radius: 999px; font-size: 9.5px; font-weight: 700; }
+.badge { color: var(--navy); background: #e7f3f2; border: 1px solid #bcded9; }
+.status-chip.verified { color: var(--green); background: var(--green-soft); }
+.status-chip.source { color: var(--blue); background: var(--blue-soft); }
+.status-chip.hypothesis { color: var(--amber); background: var(--amber-soft); }
+.status-chip.planned { color: var(--violet); background: var(--violet-soft); }
+.status-chip.boundary { color: var(--red); background: var(--red-soft); border: 1px solid #e7b8b3; }
+
+.hero-proof { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 8mm 0 3mm; }
+.hero-proof .proof { min-height: 28mm; padding: 3.5mm; border-top: 3px solid var(--teal); background: #f3f8f8; border-radius: 4px; }
+.proof b { display: block; color: var(--navy); font-size: 14px; }
+.proof span { display: block; margin-top: 1.2mm; color: var(--muted); font-size: 9.5px; line-height: 1.45; }
+
+figure.diagram { margin: 5mm 0 7mm; padding: 4mm; border: 1px solid var(--line); border-radius: 8px; background: #fcfefe; break-inside: avoid; }
+figure.diagram figcaption { margin-bottom: 3mm; color: var(--navy); font-weight: 700; }
+.figure-note { display: block; margin-top: .7mm; color: var(--muted); font-size: 9.5px; font-weight: 400; }
+.source-note { margin-top: 2.5mm; color: var(--muted); font-size: 8.8px; line-height: 1.5; }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm; margin: 3mm 0 5mm; }
+.card-grid.three { grid-template-columns: repeat(3, 1fr); }
+.card-grid.five { grid-template-columns: repeat(5, 1fr); }
+.card { min-height: 27mm; padding: 3.5mm; border: 1px solid var(--line); border-radius: 7px; background: white; break-inside: avoid; }
+.card h3, .card h4 { margin-top: 0; }
+.card .number { display: block; margin-bottom: 1mm; color: var(--teal); font-size: 21px; font-weight: 800; }
+.card p:last-child { margin-bottom: 0; }
+.card small { color: var(--muted); }
+
+.loop-map { display: grid; grid-template-columns: repeat(9, 1fr); gap: 1.2mm; align-items: stretch; }
+.loop-node { position: relative; padding: 3mm 1.5mm; color: var(--navy); background: #edf3f6; border-radius: 5px; text-align: center; font-size: 9px; font-weight: 700; }
+.loop-node::after { content: "›"; position: absolute; right: -1.2mm; top: 50%; z-index: 2; transform: translate(50%,-53%); color: #7b919e; font-size: 16px; }
+.loop-node:last-child::after { content: ""; }
+.loop-node.active { color: white; background: var(--teal); box-shadow: inset 0 0 0 2px rgba(255,255,255,.23); }
+.loop-return { margin-top: 2.2mm; padding: 2mm; color: var(--teal); border: 1px dashed #82beb6; border-radius: 5px; text-align: center; font-size: 9.5px; font-weight: 700; }
+
+.compare { display: grid; grid-template-columns: 1fr 16mm 1fr; gap: 2mm; align-items: stretch; }
+.compare .panel { padding: 3.5mm; border-radius: 7px; background: #f6f8fa; }
+.compare .panel.target { background: var(--teal-soft); border: 1px solid #b4dcd6; }
+.compare .bridge { display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 25px; font-weight: 800; }
+.step-list { display: grid; gap: 1.5mm; margin-top: 2mm; }
+.step { display: flex; gap: 2mm; align-items: flex-start; padding: 1.8mm 2.2mm; background: rgba(255,255,255,.72); border-radius: 4px; font-size: 9.4px; }
+.step i { min-width: 5mm; height: 5mm; display: inline-flex; align-items: center; justify-content: center; color: white; background: var(--navy-2); border-radius: 50%; font-style: normal; font-size: 8px; font-weight: 700; }
+
+.semantic-stack { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.semantic-item { padding: 2.8mm; min-height: 24mm; background: #f1f5f7; border-left: 3px solid #9cb0bd; border-radius: 4px; font-size: 9.3px; }
+.semantic-item.system { border-left-color: var(--teal); background: var(--teal-soft); }
+.semantic-item.evidence { border-left-color: var(--violet); background: var(--violet-soft); }
+.semantic-item b { display: block; margin-bottom: 1mm; }
+
+.flow { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.4mm; align-items: stretch; }
+.flow .node { position: relative; min-height: 26mm; padding: 3mm 2mm; background: #f0f4f6; border-radius: 5px; text-align: center; font-size: 9px; }
+.flow .node strong { display: block; margin-bottom: 1mm; }
+.flow .node::after { content: "→"; position: absolute; right: -2.4mm; top: 50%; z-index: 2; transform: translateY(-50%); color: var(--teal); font-weight: 800; }
+.flow .node:last-child::after { content: ""; }
+.flow .node.ai { background: var(--blue-soft); }
+.flow .node.human { color: var(--navy); background: var(--amber-soft); border: 1px solid #e7cb8e; }
+.flow .node.output { background: var(--green-soft); }
+
+.architecture { display: grid; gap: 2mm; }
+.arch-layer { display: grid; grid-template-columns: 31mm 1fr; gap: 3mm; align-items: stretch; }
+.arch-label { display: flex; align-items: center; padding: 3mm; color: white; background: var(--navy); border-radius: 5px; font-size: 10px; font-weight: 700; }
+.arch-cells { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.arch-cell { padding: 3mm; background: #eef4f6; border: 1px solid var(--line); border-radius: 5px; font-size: 9.2px; }
+.arch-layer.ai .arch-label { background: var(--blue); }
+.arch-layer.ai .arch-cell { background: var(--blue-soft); }
+.arch-layer.human .arch-label { background: var(--amber); }
+.arch-layer.human .arch-cell { background: var(--amber-soft); }
+
+.responsibility { display: grid; grid-template-columns: 1.2fr .9fr 1.2fr; gap: 3mm; }
+.responsibility .column { padding: 3.5mm; border-radius: 7px; background: #f2f6f8; }
+.responsibility .column.ai { background: var(--blue-soft); border: 1px solid #bed5ef; }
+.responsibility .column.human { background: var(--amber-soft); border: 1px solid #e6ca8c; }
+.responsibility ul { padding-left: 4.5mm; font-size: 9.4px; }
+
+.lineage { display: flex; align-items: stretch; gap: 1.5mm; }
+.lineage .artifact { flex: 1; position: relative; padding: 3mm 2mm; background: #f0f4f6; border-radius: 5px; text-align: center; font-size: 8.8px; }
+.lineage .artifact::after { content: "›"; position: absolute; right: -2mm; top: 50%; transform: translateY(-50%); color: var(--teal); font-size: 17px; }
+.lineage .artifact:last-child::after { content: ""; }
+.lineage .artifact b { display: block; margin-bottom: 1mm; }
+
+.metric-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 2mm; }
+.metric { min-height: 26mm; display: flex; flex-direction: column; justify-content: center; padding: 2.5mm; background: #f0f5f6; border-radius: 5px; text-align: center; }
+.metric b { color: var(--teal); font-size: 19px; line-height: 1.15; }
+.metric span { margin-top: 1.2mm; color: var(--muted); font-size: 8.6px; }
+.metric.alert { background: var(--red-soft); }
+.metric.alert b { color: var(--red); }
+
+.gate-ladder { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.gate { min-height: 43mm; padding: 3.5mm; border-top: 4px solid #9aaab4; background: #f5f7f8; border-radius: 5px; }
+.gate.ready { border-top-color: var(--teal); background: var(--teal-soft); }
+.gate.future { border-top-color: var(--violet); background: var(--violet-soft); }
+.gate b { display: block; margin-bottom: 1mm; font-size: 14px; }
+.gate small { color: var(--muted); font-size: 8.8px; }
+
+.decision-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2mm; }
+.decision-flow .box { padding: 3mm; background: #f2f6f8; border-radius: 5px; font-size: 9.1px; text-align: center; }
+.decision-flow .box.required { background: var(--amber-soft); border: 1px solid #e7cb8e; }
+.decision-flow .box.output { background: var(--green-soft); }
+
+.callout { margin: 4mm 0; padding: 3.5mm 4mm; border-left: 4px solid var(--teal); background: #f2f8f8; border-radius: 0 6px 6px 0; break-inside: avoid; }
+.callout.hypothesis { border-left-color: var(--amber); background: var(--amber-soft); }
+.callout.boundary { border-left-color: var(--red); background: var(--red-soft); }
+.callout strong:first-child { display: block; margin-bottom: 1mm; }
+
+.screenshot-frame { padding: 2.5mm; background: #122d43; border-radius: 7px; break-inside: avoid; }
+.screenshot-frame img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.screenshot-caption { margin-top: 2mm; color: #d8e5ed; font-size: 8.8px; }
+
+.timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.phase { min-height: 47mm; padding: 3.5mm; background: #f2f6f8; border-top: 4px solid var(--navy-2); border-radius: 5px; }
+.phase.current { border-top-color: var(--teal); background: var(--teal-soft); }
+.phase h4 { margin: 0 0 2mm; }
+.phase small { color: var(--muted); }
+
+.script-block { margin: 4mm 0 6mm; padding: 4mm; border: 1px solid var(--line); border-radius: 8px; break-inside: avoid; }
+.script-head { display: grid; grid-template-columns: 25mm 1fr; gap: 3mm; margin: -4mm -4mm 3mm; padding: 3mm 4mm; color: white; background: var(--navy); border-radius: 8px 8px 0 0; }
+.script-time { font-weight: 800; }
+.script-grid { display: grid; grid-template-columns: 1.1fr .8fr .9fr; gap: 3mm; }
+.script-grid h4 { margin-top: 0; }
+.script-grid p, .script-grid li { font-size: 9.6px; }
+.say { padding: 3mm; color: var(--navy); background: #f1f7f8; border-left: 3px solid var(--teal); }
+
+.checklist { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2mm 4mm; }
+.check { padding: 2mm 2.5mm; background: #f4f7f8; border-radius: 4px; font-size: 9.5px; }
+.check::before { content: "□"; margin-right: 1.5mm; color: var(--teal); font-weight: 800; }
+
+.small { font-size: 9.5px; color: var(--muted); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.page-break { break-before: page; }
+.no-break { break-inside: avoid; }
+
+@page {
+  size: A4;
+  margin: 15mm 15mm 17mm;
+  @top-left { content: "AUTOINSIGHT AI  ·  PUBLIC RELEASE"; color: #617482; font-size: 7.5pt; letter-spacing: .12em; }
+  @top-right { content: "2026 · PRODUCT CASE"; color: #617482; font-size: 7.5pt; }
+  @bottom-left { content: "公开产品原型 · 不含私有数据与凭据"; color: #71828d; font-size: 7.3pt; }
+  @bottom-right { content: counter(page) " / " counter(pages); color: #526673; font-size: 7.5pt; }
+}
+
+@media print {
+  html { font-size: 10pt; }
+  body { background: white; }
+  main.report { width: auto; margin: 0; padding: 0; box-shadow: none; }
+  .cover { min-height: 250mm; }
+  a { color: inherit; }
+  h1:first-of-type { break-before: auto; }
+}
+
+@media screen and (max-width: 900px) {
+  main.report { width: calc(100% - 24px); padding: 24px; }
+  .hero-proof, .card-grid.five, .loop-map, .metric-board { grid-template-columns: repeat(2, 1fr); }
+  .flow { grid-template-columns: 1fr; }
+  .flow .node::after { display: none; }
+}
+</style>
+</head>
+<body>
+  <main class="report"><section class="cover">
+  <div>
+    <div class="eyebrow">AUTOINSIGHT AI · OPERATING GUIDE · PUBLIC WALKTHROUGH</div>
+    <div class="cover-mark"></div>
+    <h1>产品使用指南<br>与公开演示导览</h1>
+    <p class="subtitle">用一个脱敏 Case 展示证据门禁、Mock AI、人工责任与工程任务交接</p>
+    <div class="badge-row">
+      <span class="badge">2 个脱敏 Case</span>
+      <span class="badge">确定性 Mock LLM</span>
+      <span class="badge">1440×900 主视口</span>
+      <span class="badge">无需 API Key</span>
+    </div>
+  </div>
+  <div>
+    <div class="hero-proof">
+      <div class="proof"><b>01 证据</b><span>先核对来源、lineage、协议和允许结论</span></div>
+      <div class="proof"><b>02 Mock</b><span>只做闭集排序，不生成新事实</span></div>
+      <div class="proof"><b>03 人工</b><span>明确采纳/驳回、理由和任务选择</span></div>
+      <div class="proof"><b>04 交接</b><span>本地任务包是流程终点</span></div>
+    </div>
+    <p class="meta">公开使用指南 1.2｜适配公开原型 v0.7｜2026-07-14<br>目标：让观众在 4–6 分钟内理解产品解决的问题、AI 边界与实现质量。</p>
+  </div>
+</section>
+
+<h1 id="0">0. 一页速览</h1>
+<p>AutoInsight AI 是感知算法工程师处理单个离线评测 Case 的<strong>证据审查与任务交接工作台</strong>。它依次回答：</p>
+<ol>
+<li>Case、GT、prediction、来源和评测协议是否匹配？</li>
+<li>当前证据最多能证明到 L0、L1、L2 还是 L3？</li>
+<li>哪个候选值得优先复核，引用了哪些证据？</li>
+<li>工程师采纳、驳回还是补证？</li>
+<li>下一步由谁做什么，验收条件是什么？</li>
+</ol>
+<figure class="diagram">
+  <figcaption>图 0-1｜公开体验闭环</figcaption>
+  <div class="flow">
+    <div class="node"><strong>选 Case</strong>脱敏合成输入</div>
+    <div class="node"><strong>核证据</strong>GT/PRED/protocol</div>
+    <div class="node ai"><strong>运行 Mock</strong>闭集排序</div>
+    <div class="node"><strong>审建议</strong>evidence refs</div>
+    <div class="node human"><strong>Human Gate</strong>采纳/驳回</div>
+    <div class="node output"><strong>任务包</strong>owner/acceptance</div>
+  </div>
+  <div class="callout boundary"><strong>统一终点</strong>“复核任务准备完成”，不是“根因已经解决”。任务包只在浏览器内生成，不自动修改模型或提交企业系统。</div>
+</figure>
+
+<h2 id="_1">三条公开口径</h2>
+<ul>
+<li>线上只加载脱敏合成 Case，不展示真实车辆、企业或开放数据资产。</li>
+<li>Mock LLM 是可复现的交互样例，不是在线模型推理或专家结论。</li>
+<li>AI 只拥有排序权；确定性系统拥有事实权，工程师承担最终判断责任。</li>
+</ul>
+<h1 id="1">1. 打开体验</h1>
+<p>直接访问：<a href="https://autoinsight-ai.pages.dev">https://autoinsight-ai.pages.dev</a></p>
+<p>无需登录、无需 API Key、无需下载数据。推荐使用桌面 Chrome 或 Edge，浏览器缩放 100%。</p>
+<p>页面顶部应显示：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>预期状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分析引擎</td>
+<td><code>Mock LLM · 公开体验</code></td>
+</tr>
+<tr>
+<td>数据集</td>
+<td><code>demo-set-2026.07</code></td>
+</tr>
+<tr>
+<td>Case 数</td>
+<td>2</td>
+</tr>
+<tr>
+<td>数据类型</td>
+<td>脱敏合成演示</td>
+</tr>
+</tbody>
+</table>
+<p>访问 <code>/api/status</code> 时，关键字段应为：</p>
+<pre><code class="language-json">{
+  &quot;mode&quot;: &quot;mock&quot;,
+  &quot;model&quot;: &quot;mock-evidence-ranker-v1&quot;,
+  &quot;transport&quot;: &quot;deterministic&quot;,
+  &quot;caseCount&quot;: 2,
+  &quot;openDataRequired&quot;: false
+}
+</code></pre>
+<h1 id="2">2. 标准流程：证据核对</h1>
+<p>从“总览”点击“开始处理 Case”，默认选择：</p>
+<blockquote>
+<p><code>BC-20260708-0142</code>｜高速公路主线切入｜目标跟踪 ID 切换</p>
+</blockquote>
+<p>先确认页面给出的八维工程分类：</p>
+<ol>
+<li>场景层级；</li>
+<li>道路与基础设施 / Scenery；</li>
+<li>环境条件；</li>
+<li>动态要素；</li>
+<li>自车行为；</li>
+<li>触发事件；</li>
+<li>系统表征；</li>
+<li>证据成熟度。</li>
+</ol>
+<p>这里的“夜间、小雨、遮挡”是环境或触发条件，不会直接写成根因。</p>
+<p>证据门禁应显示 GT、prediction、match policy、alert metric 均为 READY，Engineer decision 为 PENDING。Case 明确标注 <code>SYNTHETIC EVALUATION EVIDENCE</code>，不能用于评价真实模型性能。</p>
+<figure class="diagram">
+  <figcaption>图 2-1｜L0–L3 证据等级</figcaption>
+  <div class="gate-ladder">
+    <div class="gate"><b>L0｜场景候选</b><p>场景与 GT 可追溯，模型证据仍缺失。</p><small>只允许收录与补证。</small></div>
+    <div class="gate"><b>L1｜Prediction 对齐</b><p>指定输出已绑定 Case 与 lineage。</p><small>只证明可进入评测。</small></div>
+    <div class="gate ready"><b>L2｜评测现象</b><p>协议可重算且告警触发。</p><small>允许人工采纳或驳回现象。</small></div>
+    <div class="gate future"><b>L3｜根因验证</b><p>需要独立实验 artifact 与人工确认。</p><small>当前原型主动拒绝。</small></div>
+  </div>
+</figure>
+
+<h1 id="3-mock">3. 标准流程：Mock 分析</h1>
+<p>点击“下一步：AI 分析”，输入：</p>
+<blockquote>
+<p>分析 Cut-in 证据并生成闭环任务</p>
+</blockquote>
+<p>运行后重点看三处：</p>
+<ol>
+<li>引擎必须显示 <code>Mock LLM · mock-evidence-ranker-v1 · 确定性演示</code>；</li>
+<li>摘要必须说明“不是在线模型推理或专家结论”；</li>
+<li>每个候选必须绑定当前 Case 中已有的 evidence ID。</li>
+</ol>
+<p>主演示的首位候选为“低照度 + 局部遮挡下的检测鲁棒性不足”，引用 <code>E-01 / E-04</code>。这仍是待复核假设；页面同时展示“相关性强，但需对照实验确认因果”的限制。</p>
+<figure class="diagram">
+  <figcaption>图 3-1｜系统、Mock 与人的权限分工</figcaption>
+  <div class="responsibility">
+    <div class="column"><span class="status-chip verified">确定性系统</span><h3>事实权</h3><ul><li>校验 schema 与 evidence gate</li><li>保存指标和 lineage</li><li>决定允许结论</li></ul></div>
+    <div class="column ai"><span class="status-chip source">Mock LLM</span><h3>排序权</h3><ul><li>排序已有候选</li><li>选择已有 evidence ID</li><li>选择已有 task ID</li></ul></div>
+    <div class="column human"><span class="status-chip hypothesis">工程师</span><h3>判断责任</h3><ul><li>审查证据与限制</li><li>采纳或驳回</li><li>选择任务并填写依据</li></ul></div>
+  </div>
+</figure>
+
+<h1 id="4-human-gate">4. 标准流程：Human Gate</h1>
+<p>点击“下一步：人工决策”。初始状态必须满足：</p>
+<ul>
+<li>hypothesis 未默认选择；</li>
+<li>采纳/驳回未默认选择；</li>
+<li>task 未默认选择；</li>
+<li>“确认决策并生成”按钮禁用。</li>
+</ul>
+<p>建议演示输入：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>候选</td>
+<td>低照度 + 局部遮挡下的检测鲁棒性不足</td>
+</tr>
+<tr>
+<td>决策</td>
+<td>采纳 L2 评测现象</td>
+</tr>
+<tr>
+<td>理由</td>
+<td>当前证据支持进入复核队列，仍需同类样本对照验证，不确认根因。</td>
+</tr>
+<tr>
+<td>任务</td>
+<td>检索 50 条夜间降雨 × 遮挡 Cut-in 对照样本</td>
+</tr>
+</tbody>
+</table>
+<p>只有候选、决策、理由和至少一项任务完整时，按钮才会启用。</p>
+<h2 id="_2">驳回分支</h2>
+<p>也可以选择“驳回评测现象或口径”，填写协议或证据争议，并选择修订任务。该分支用于证明 Human Gate 不是只能同意 AI。</p>
+<h1 id="5">5. 标准流程：任务交接</h1>
+<p>点击“确认决策并生成”，页面应显示：</p>
+<ul>
+<li>唯一 package ID；</li>
+<li>工程师决策与候选；</li>
+<li>evidence refs；</li>
+<li>任务、owner 与 acceptance；</li>
+<li>“根因与模型效果仍未确认”；</li>
+<li><code>externalSubmission=false</code>。</li>
+</ul>
+<p>点击“导出 JSON”只在浏览器本地生成文件。核心边界字段为：</p>
+<pre><code class="language-text">rootCauseConfirmed = false
+modelEffectClaimAllowed = false
+externalSubmission = false
+</code></pre>
+<h1 id="6-case">6. 第二个 Case</h1>
+<p>第二个脱敏 Case 是信号控制交叉口 VRU 横穿场景。它用于验证同一产品结构可以承载不同道路基础设施、动态要素和系统表征，而不是证明某个真实模型发生漏检。</p>
+<p>切换 Case 后，旧分析、人工决策和任务选择会被清空，避免跨 Case 复用结论。</p>
+<h1 id="7">7. 异常路径</h1>
+<table>
+<thead>
+<tr>
+<th>输入或状态</th>
+<th>系统反馈</th>
+<th>产品意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入“看下”</td>
+<td><code>422 EMPTY_QUERY</code></td>
+<td>缺少分析意图时不生成结论</td>
+</tr>
+<tr>
+<td>输入与 Case 无关的问题</td>
+<td><code>422 UNSUPPORTED_QUERY</code></td>
+<td>不做开放域问答</td>
+</tr>
+<tr>
+<td>非法 condition</td>
+<td><code>422 INVALID_STUDY_CONDITION</code></td>
+<td>研究条件不能被任意伪造</td>
+</tr>
+<tr>
+<td>未选候选/决策/任务</td>
+<td>构包按钮禁用</td>
+<td>人工责任不可跳过</td>
+</tr>
+<tr>
+<td>未填写理由</td>
+<td>构包按钮禁用</td>
+<td>采纳和驳回都需留下依据</td>
+</tr>
+<tr>
+<td>Mock API 不可用</td>
+<td>显示错误，不生成替代报告</td>
+<td>不用静默降级冒充成功</td>
+</tr>
+</tbody>
+</table>
+<h1 id="8-4">8. 4 分钟产品导览</h1>
+<h2 id="000040">0:00–0:40｜问题与切口</h2>
+<blockquote>
+<p>自动驾驶数据闭环并不只缺数据。一个评测 Case 被触发后，工程师还要确认 GT、prediction、协议和 lineage 是否匹配，以及当前证据能证明到哪一层。AutoInsight 选择这段单 Case 证据审查与任务交接流程，而不是重建完整平台。</p>
+</blockquote>
+<h2 id="040140">0:40–1:40｜证据门禁</h2>
+<p>选择默认 Case，展示八维场景分类、READY/PENDING 状态与合成数据披露。强调环境条件、系统表征和根因是不同层次。</p>
+<h2 id="140230mock-ai">1:40–2:30｜Mock AI</h2>
+<p>运行推荐问题，指出 Mock 标签、evidence refs 和限制。说明 Mock 只演示闭集契约，事实与指标不由它生成。</p>
+<h2 id="230330human-gate">2:30–3:30｜Human Gate</h2>
+<p>选择候选、采纳或驳回、填写理由并选择任务。强调没有任何默认人工结论。</p>
+<h2 id="330400">3:30–4:00｜任务包与边界</h2>
+<p>生成任务包，指向 owner、acceptance、evidence refs 和三个 false 字段。最后说明：产品终点是可交接的复核任务，不是 AI 自动确认根因。</p>
+<h1 id="9">9. 常见问题</h1>
+<h2 id="mock">为什么使用 Mock？</h2>
+<p>公开体验的目标是稳定展示产品闭环，而不是评价模型供应商。确定性 Mock 不需要凭据，不受额度和服务波动影响，也不会接触真实数据。它与真实集成共用证据规则，仍能验证页面、错误、Human Gate 和任务包。</p>
+<h2 id="ai">这还算 AI 产品吗？</h2>
+<p>Mock 只替代线上模型调用，不替代 AI 产品设计。系统仍明确了 AI 的必要性假设、输入最小化、闭集输出、权限边界、失败策略和人工责任。真实 LLM 是否带来效率增量仍是待验证问题。</p>
+<h2 id="_3">为什么规则不能完成全部流程？</h2>
+<p>规则完全负责事实校验和指标重算。AI 的潜在价值只在异构证据、候选和跨职能任务之间做上下文排序；如果真实研究证明没有增量，产品应保留规则模式，而不是扩大模型权限。</p>
+<h2 id="_4">任务是否已经提交外部系统？</h2>
+<p>没有。当前只在浏览器内生成 JSON，所有任务包都保留 <code>externalSubmission=false</code>。</p>
+<h1 id="10">10. 发布检查</h1>
+<pre><code class="language-bash">npm ci
+npm run check:release
+npm run docs:build
+</code></pre>
+<p>公开门禁必须确认：</p>
+<ul>
+<li>63 / 63 自动化测试通过；</li>
+<li><code>dist/public/assets/open-data/</code> 不存在；</li>
+<li><code>/api/status</code> 明确返回 Mock；</li>
+<li>合法问题、异常问题、Human Gate 与任务包路径通过；</li>
+<li>1440×900 和 1920×1080 无横向溢出；</li>
+<li>最小可见字号不低于 11px；</li>
+<li>公开文件不含密钥、私有路径、内部文档或定向用途语境。</li>
+</ul>
+<div class="checklist">
+  <div class="check">线上首页可打开</div>
+  <div class="check">顶部显示 Mock LLM</div>
+  <div class="check">只加载 2 个脱敏 Case</div>
+  <div class="check">异常输入不生成结论</div>
+  <div class="check">Human Gate 无默认值</div>
+  <div class="check">任务包仅本地生成</div>
+  <div class="check">README、Demo 与 PDF 口径一致</div>
+  <div class="check">线上没有 API Key 与开放数据</div>
+</div>
+
+<hr>
+<p><strong>最终提醒：</strong>演示的目的不是证明“模型很聪明”，而是展示如何把跨数据、评测、AI 与人的复杂问题，收敛成边界清晰、证据充分、可验证迭代的产品闭环。</p></main>
+</body>
+</html>
